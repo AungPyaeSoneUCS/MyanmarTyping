@@ -1,0 +1,279 @@
+[gd_scene load_steps=33 format=3 uid="uid://cnx3k4cy1imd"]
+
+[ext_resource type="Theme" uid="uid://dppj17ign8l2n" path="res://src/Themes/main.tres" id="1_wgeyo"]
+[ext_resource type="Script" path="res://src/main.gd" id="1_xgqc1"]
+[ext_resource type="PackedScene" uid="uid://jlkyjmkbpshr" path="res://src/Background/background.tscn" id="3_j3ysy"]
+[ext_resource type="Texture2D" uid="uid://b24lc13njxgxo" path="res://Assets/Icons/StepByStep.png" id="4_g7xuq"]
+[ext_resource type="PackedScene" uid="uid://ht8awqgvfuqm" path="res://src/Stats/stats.tscn" id="4_he4w6"]
+[ext_resource type="PackedScene" uid="uid://bdwpvsp2xyw50" path="res://src/SettingsMenu/SettingsMenu.tscn" id="4_ij5vr"]
+[ext_resource type="PackedScene" uid="uid://cc5rb1nafw717" path="res://src/FPSCounter/fps_counter.tscn" id="5_a5ebc"]
+[ext_resource type="Texture2D" uid="uid://s6wal7ueervw" path="res://Assets/Icons/Practice.png" id="5_nb47a"]
+[ext_resource type="Texture2D" uid="uid://cx2li6nxhiobf" path="res://Assets/Icons/Network.png" id="6_vfces"]
+[ext_resource type="Texture2D" uid="uid://b2j05cckkiol2" path="res://Assets/Icons/EditExercise.png" id="7_o4aed"]
+[ext_resource type="PackedScene" uid="uid://dv4nca1f6kjlv" path="res://src/Credit/credit.tscn" id="7_vkm67"]
+[ext_resource type="Texture2D" uid="uid://6lre7o1jj77f" path="res://Assets/Icons/Settings.png" id="8_2y7oh"]
+[ext_resource type="Texture2D" uid="uid://dkja575xbh0a2" path="res://Assets/Icons/Exit.png" id="9_on2em"]
+[ext_resource type="PackedScene" uid="uid://cmtvva5ygnbx0" path="res://src/MouseKeyButtonHover/mouse_key_button_hover.tscn" id="14_e6tc3"]
+
+[sub_resource type="Environment" id="Environment_3bxs1"]
+background_color = Color(0.423529, 0.423529, 0.423529, 1)
+ambient_light_source = 2
+
+[sub_resource type="InputEventKey" id="InputEventKey_1l8wj"]
+device = -1
+keycode = 76
+unicode = 108
+
+[sub_resource type="Shortcut" id="Shortcut_25xlf"]
+events = [SubResource("InputEventKey_1l8wj")]
+
+[sub_resource type="GDScript" id="GDScript_6o4cl"]
+script/source = "extends CustomButton
+
+func _on_pressed() -> void:
+	SceneChanger.change_to_take_lesson_scene()
+	pass # R%TakeLessonBtneplace with function body.
+"
+
+[sub_resource type="InputEventKey" id="InputEventKey_4a3hf"]
+device = -1
+keycode = 80
+unicode = 112
+
+[sub_resource type="Shortcut" id="Shortcut_cxmsr"]
+events = [SubResource("InputEventKey_4a3hf")]
+
+[sub_resource type="GDScript" id="GDScript_dlcgn"]
+script/source = "extends CustomButton
+
+func _on_pressed() -> void:
+	SceneChanger.change_to_take_exercise_scene()
+	pass # R%TakeLessonBtneplace with function body.
+"
+
+[sub_resource type="GDScript" id="GDScript_v6y7b"]
+script/source = "extends CustomButton
+
+func _ready() -> void:
+	if OS.get_name() == \"Web\":
+		disabled = true
+
+func _on_pressed() -> void:
+	SceneChanger.change_to_network_competition_scene()
+"
+
+[sub_resource type="InputEventKey" id="InputEventKey_ws8em"]
+device = -1
+keycode = 69
+unicode = 101
+
+[sub_resource type="Shortcut" id="Shortcut_haa07"]
+events = [SubResource("InputEventKey_ws8em")]
+
+[sub_resource type="GDScript" id="GDScript_hpd8f"]
+script/source = "extends CustomButton
+
+func _ready() -> void:
+	if OS.get_name() == \"Web\":
+		disabled = true
+
+func _on_pressed() -> void:
+	SceneChanger.change_to_exercise_editor_scene()
+	pass # Replace with function body.
+"
+
+[sub_resource type="InputEventKey" id="InputEventKey_e8w6m"]
+device = -1
+keycode = 83
+unicode = 115
+
+[sub_resource type="Shortcut" id="Shortcut_fdxuy"]
+events = [SubResource("InputEventKey_e8w6m")]
+
+[sub_resource type="GDScript" id="GDScript_d0c1b"]
+script/source = "extends CustomButton
+
+
+func _on_pressed() -> void:
+	EventBus.open_settings_menu.emit()
+	pass # Replace with function body.
+"
+
+[sub_resource type="InputEventKey" id="InputEventKey_0fb7p"]
+device = -1
+keycode = 88
+unicode = 120
+
+[sub_resource type="Shortcut" id="Shortcut_ucryw"]
+events = [SubResource("InputEventKey_0fb7p")]
+
+[sub_resource type="GDScript" id="GDScript_l5vsv"]
+script/source = "extends CustomButton
+
+func _on_pressed() -> void:
+	get_tree().quit(0)
+"
+
+[sub_resource type="GDScript" id="GDScript_08pft"]
+script/source = "extends Button
+
+func _pressed() -> void:
+	SceneChanger.change_to_test_game_scene()
+"
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wgeyo")
+script = ExtResource("1_xgqc1")
+
+[node name="Background" parent="." instance=ExtResource("3_j3ysy")]
+layout_mode = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_3bxs1")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="MenuButtonsContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="TakeLessonBtn" type="Button" parent="MarginContainer/HBoxContainer/MenuButtonsContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 21
+shortcut = SubResource("Shortcut_25xlf")
+text = "Step by Step (L)essons"
+icon = ExtResource("4_g7xuq")
+script = SubResource("GDScript_6o4cl")
+
+[node name="PracticeBtn" type="Button" parent="MarginContainer/HBoxContainer/MenuButtonsContainer"]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 21
+shortcut = SubResource("Shortcut_cxmsr")
+text = "(P)ractice"
+icon = ExtResource("5_nb47a")
+script = SubResource("GDScript_dlcgn")
+
+[node name="NetworkCompetitionBtn" type="Button" parent="MarginContainer/HBoxContainer/MenuButtonsContainer"]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Work In Progress.."
+theme_override_font_sizes/font_size = 21
+disabled = true
+text = "Network Competition
+(WIP)"
+icon = ExtResource("6_vfces")
+script = SubResource("GDScript_v6y7b")
+
+[node name="LessonEditorBtn" type="Button" parent="MarginContainer/HBoxContainer/MenuButtonsContainer"]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 21
+shortcut = SubResource("Shortcut_haa07")
+text = "(E)xercise Editor"
+icon = ExtResource("7_o4aed")
+script = SubResource("GDScript_hpd8f")
+
+[node name="SettingsBtn" type="Button" parent="MarginContainer/HBoxContainer/MenuButtonsContainer"]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 21
+shortcut = SubResource("Shortcut_fdxuy")
+text = "(S)ettings"
+icon = ExtResource("8_2y7oh")
+script = SubResource("GDScript_d0c1b")
+
+[node name="ExitBtn" type="Button" parent="MarginContainer/HBoxContainer/MenuButtonsContainer"]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 21
+shortcut = SubResource("Shortcut_ucryw")
+text = "E(x)it"
+icon = ExtResource("9_on2em")
+script = SubResource("GDScript_l5vsv")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MenuButtonsContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="TestGameBtn" type="Button" parent="MarginContainer/HBoxContainer/MenuButtonsContainer/HBoxContainer2"]
+visible = false
+custom_minimum_size = Vector2(400, 120)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 30
+text = "Test Game"
+script = SubResource("GDScript_08pft")
+
+[node name="StatsContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Stats" parent="MarginContainer/HBoxContainer/StatsContainer" instance=ExtResource("4_he4w6")]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="SettingsMenu" parent="." instance=ExtResource("4_ij5vr")]
+visible = false
+layout_mode = 1
+
+[node name="FPSCounter" parent="." instance=ExtResource("5_a5ebc")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+
+[node name="Credit" parent="." instance=ExtResource("7_vkm67")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -468.0
+offset_top = -114.0
+offset_right = 6.0
+offset_bottom = 4.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(450, 100)
+
+[node name="MouseKeyButtonHover" parent="." instance=ExtResource("14_e6tc3")]
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/MenuButtonsContainer/TakeLessonBtn" to="MarginContainer/HBoxContainer/MenuButtonsContainer/TakeLessonBtn" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/MenuButtonsContainer/PracticeBtn" to="MarginContainer/HBoxContainer/MenuButtonsContainer/PracticeBtn" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/MenuButtonsContainer/NetworkCompetitionBtn" to="MarginContainer/HBoxContainer/MenuButtonsContainer/NetworkCompetitionBtn" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/MenuButtonsContainer/LessonEditorBtn" to="MarginContainer/HBoxContainer/MenuButtonsContainer/LessonEditorBtn" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/MenuButtonsContainer/SettingsBtn" to="MarginContainer/HBoxContainer/MenuButtonsContainer/SettingsBtn" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/MenuButtonsContainer/ExitBtn" to="MarginContainer/HBoxContainer/MenuButtonsContainer/ExitBtn" method="_on_pressed"]

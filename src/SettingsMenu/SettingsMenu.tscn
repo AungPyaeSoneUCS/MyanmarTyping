@@ -1,0 +1,391 @@
+[gd_scene load_steps=15 format=3 uid="uid://bdwpvsp2xyw50"]
+
+[ext_resource type="Script" path="res://src/SettingsMenu/SettingsMenu.gd" id="1_lnpdd"]
+[ext_resource type="Script" path="res://src/SettingsMenu/RendererOptions.gd" id="2_7dvu5"]
+[ext_resource type="Script" path="res://src/SettingsMenu/FPSOptions.gd" id="2_o2ea0"]
+[ext_resource type="Texture2D" uid="uid://5n4mh44uc3c4" path="res://Assets/Icons/audio.png" id="3_gx4m5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vu2je"]
+bg_color = Color(0.172549, 0.372549, 0.396078, 0.952941)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
+[sub_resource type="GDScript" id="GDScript_qsukm"]
+script/source = "extends Label
+
+func _ready() -> void:
+	DisplaySettings.renderer_changed.connect(self._on_renderer_changed)
+	self.visible = false
+
+func _on_renderer_changed(new_renderer: String) -> void:
+	if new_renderer != DisplaySettings.get_renderer():
+		self.visible = true
+	else:
+		self.visible = false
+	pass
+"
+
+[sub_resource type="GDScript" id="GDScript_igjqi"]
+script/source = "extends OptionButton
+
+func _ready() -> void:
+	clear()
+	add_item(\"Windowed\")
+	set_item_metadata(0, DisplayServer.WINDOW_MODE_WINDOWED)
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED:
+		select(0)
+	
+	add_item(\"Fullscreen\")
+	set_item_metadata(1, DisplayServer.WINDOW_MODE_FULLSCREEN)
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
+		select(1)
+	
+	add_item(\"Exclusive Fullscreen\")
+	set_item_metadata(2, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+	if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+		select(2)
+	
+
+func _on_item_selected(index: int) -> void:
+	DisplaySettings.change_window_mode(get_item_metadata(index))
+	pass
+"
+
+[sub_resource type="GDScript" id="GDScript_o5mfk"]
+script/source = "extends OptionButton
+
+func _ready() -> void:
+	clear() # reset items
+	var current_resolution := DisplaySettings.get_screen_resolution()
+
+	var recommended := false
+	for reso in DisplaySettings.resolutions:
+		var scr_size_str := reso.split(\" x \")
+		var scr_size := Vector2i(int(scr_size_str[0]), int(scr_size_str[1]))
+		if not recommended and DisplaySettings.recommended_resolution >= scr_size:
+			add_item(reso + \" (Recommended)\")
+			recommended = true
+		else:
+			add_item(reso)
+
+		if scr_size >= current_resolution:
+			select(item_count - 1)
+
+		set_item_metadata(item_count - 1, scr_size)
+
+
+
+
+func _on_item_selected(index: int) -> void:
+	DisplaySettings.change_screen_resolution(get_item_metadata(index))
+	pass # Replace with function body.
+"
+
+[sub_resource type="Theme" id="Theme_80615"]
+
+[sub_resource type="GDScript" id="GDScript_n4rm5"]
+script/source = "extends CheckButton
+@onready var muted_image := preload(\"res://Assets/Icons/audio-mute.png\")
+@onready var unmuted_image := preload(\"res://Assets/Icons/audio.png\")
+
+
+func _ready() -> void:
+	self.button_pressed = SoundSettings.get_correct_beep_muted()
+	if self.button_pressed:
+		self.icon = muted_image
+	else:
+		self.icon = unmuted_image
+	pass
+
+
+func _on_toggled(btn_pressed: bool) -> void:
+	SoundSettings.set_correct_beep_muted(btn_pressed)
+	if self.button_pressed:
+		self.icon = muted_image
+	else:
+		self.icon = unmuted_image
+	pass # Replace with function body.
+"
+
+[sub_resource type="GDScript" id="GDScript_dngkv"]
+script/source = "extends CheckButton
+
+@onready var muted_image := preload(\"res://Assets/Icons/audio-mute.png\")
+@onready var unmuted_image := preload(\"res://Assets/Icons/audio.png\")
+
+
+func _ready() -> void:
+	self.button_pressed = SoundSettings.get_incorrect_beep_muted()
+	if self.button_pressed:
+		self.icon = muted_image
+	else:
+		self.icon = unmuted_image
+	pass
+
+
+func _on_toggled(btn_pressed: bool) -> void:
+	SoundSettings.set_incorrect_beep_muted(btn_pressed)
+	if self.button_pressed:
+		self.icon = muted_image
+	else:
+		self.icon = unmuted_image
+	pass # Replace with function body.
+"
+
+[sub_resource type="GDScript" id="GDScript_fpfuc"]
+script/source = "extends CheckButton
+
+func _ready() -> void:
+	self.button_pressed = GeneralSettings.get_popup_helper_disabled()
+	pass
+
+
+func _on_toggled(btn_pressed: bool) -> void:
+	GeneralSettings.set_popup_helper_disabled(btn_pressed)
+	pass # Replace with function body.
+"
+
+[sub_resource type="GDScript" id="GDScript_xxsy6"]
+script/source = "extends CheckButton
+
+func _ready() -> void:
+	self.button_pressed = GeneralSettings.get_hightlight_current_character_disabled()
+	pass
+
+
+func _on_toggled(btn_pressed: bool) -> void:
+	GeneralSettings.set_hightlight_current_character_char(btn_pressed)
+	pass # Replace with function body.
+"
+
+[sub_resource type="GDScript" id="GDScript_ogx3c"]
+script/source = "extends CheckButton
+
+func _ready() -> void:
+	self.button_pressed = GeneralSettings.get_prevent_typing_pass_error_character()
+	pass
+
+
+func _on_toggled(btn_pressed: bool) -> void:
+	GeneralSettings.set_prevent_typing_pass_error_character(btn_pressed)
+	pass # Replace with function body.
+"
+
+[node name="SettingsMenu" type="Control"]
+process_mode = 3
+z_index = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 620)
+script = ExtResource("1_lnpdd")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -337.5
+offset_top = -258.0
+offset_right = 337.5
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(337.5, 258)
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vu2je")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="RendererOptions" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RendererOptions"]
+layout_mode = 2
+text = "Renderer:"
+
+[node name="RendererOptions" type="OptionButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RendererOptions"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 0
+item_count = 2
+popup/item_0/text = "OpenGL (Low End)"
+popup/item_0/id = 0
+popup/item_1/text = "Vulkan (High End)"
+popup/item_1/id = 1
+script = ExtResource("2_7dvu5")
+
+[node name="RestartRequiredLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RendererOptions/RendererOptions"]
+layout_mode = 2
+offset_top = 32.5
+offset_right = 148.0
+offset_bottom = 58.5
+text = "*Restart Required*"
+script = SubResource("GDScript_qsukm")
+
+[node name="RendererChangedRestartRequired" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="WindowsModeContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/WindowsModeContainer"]
+layout_mode = 2
+text = "Window Mode:"
+
+[node name="WindowModeOptions" type="OptionButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/WindowsModeContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 0
+item_count = 1
+popup/item_0/text = "Windowed"
+popup/item_0/id = 0
+script = SubResource("GDScript_igjqi")
+
+[node name="ResolutioonContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/ResolutioonContainer"]
+layout_mode = 2
+text = "Resolutions: "
+
+[node name="ResolutionOptions" type="OptionButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/ResolutioonContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+disabled = true
+selected = 0
+item_count = 1
+popup/item_0/text = "1920 x 1080"
+popup/item_0/id = 0
+script = SubResource("GDScript_o5mfk")
+
+[node name="FPSOptionsContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FPSOptionsContainer"]
+layout_mode = 2
+text = "Max FPS:"
+
+[node name="FPSOptions" type="OptionButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FPSOptionsContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+selected = 1
+item_count = 3
+popup/item_0/text = "Unlimited"
+popup/item_0/id = 0
+popup/item_1/text = "60"
+popup/item_1/id = 1
+popup/item_2/text = "30"
+popup/item_2/id = 2
+script = ExtResource("2_o2ea0")
+
+[node name="CorrectBeepContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MuteCorrectBeep" type="CheckButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/CorrectBeepContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_80615")
+text = "Mute Correct Beep"
+icon = ExtResource("3_gx4m5")
+script = SubResource("GDScript_n4rm5")
+
+[node name="InCrrectBeepContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MuteIncorrectBeep" type="CheckButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/InCrrectBeepContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_80615")
+text = "Mute Incorrect Beep"
+icon = ExtResource("3_gx4m5")
+script = SubResource("GDScript_dngkv")
+
+[node name="PopupHelperDisableContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PopupHelperDisable" type="CheckButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/PopupHelperDisableContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_80615")
+text = "Hide Typing Helper Popup"
+script = SubResource("GDScript_fpfuc")
+
+[node name="HightlightCurrentCharDisableContainer2" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HightlightCurrentCharDisable" type="CheckButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HightlightCurrentCharDisableContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_80615")
+text = "Disable Highlight Current Character"
+script = SubResource("GDScript_xxsy6")
+
+[node name="PreventTypingPassErrorContainer" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PreventTypingPassError" type="CheckButton" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/PreventTypingPassErrorContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = SubResource("Theme_80615")
+disabled = true
+text = "Prevent Typing Pass Error"
+script = SubResource("GDScript_ogx3c")
+
+[node name="Close" type="Button" parent="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+text = "Close"
+
+[connection signal="item_selected" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RendererOptions/RendererOptions" to="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RendererOptions/RendererOptions" method="_on_item_selected"]
+[connection signal="item_selected" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/WindowsModeContainer/WindowModeOptions" to="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/WindowsModeContainer/WindowModeOptions" method="_on_item_selected"]
+[connection signal="item_selected" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/ResolutioonContainer/ResolutionOptions" to="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/ResolutioonContainer/ResolutionOptions" method="_on_item_selected"]
+[connection signal="item_selected" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FPSOptionsContainer/FPSOptions" to="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/FPSOptionsContainer/FPSOptions" method="_on_item_selected"]
+[connection signal="toggled" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/CorrectBeepContainer/MuteCorrectBeep" to="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/CorrectBeepContainer/MuteCorrectBeep" method="_on_toggled"]
+[connection signal="toggled" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/InCrrectBeepContainer/MuteIncorrectBeep" to="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/InCrrectBeepContainer/MuteIncorrectBeep" method="_on_toggled"]
+[connection signal="toggled" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/PopupHelperDisableContainer/PopupHelperDisable" to="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/PopupHelperDisableContainer/PopupHelperDisable" method="_on_toggled"]
+[connection signal="toggled" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HightlightCurrentCharDisableContainer2/HightlightCurrentCharDisable" to="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HightlightCurrentCharDisableContainer2/HightlightCurrentCharDisable" method="_on_toggled"]
+[connection signal="toggled" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/PreventTypingPassErrorContainer/PreventTypingPassError" to="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/PreventTypingPassErrorContainer/PreventTypingPassError" method="_on_toggled"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/Close" to="." method="_on_close_pressed"]
