@@ -7,11 +7,14 @@ import type { LessonProgress } from "@/lib/types";
 import Navbar from "@/components/Navbar";
 
 const cardDotColor = (accent: boolean) => (accent ? "var(--accent)" : "var(--soft)");
+type ConfirmState = { title: string; message: string; onConfirm: () => void } | null;
 
 export default function Home() {
   const [progress, setProgress] = useState<LessonProgress | null>(null);
   const [showSettings, setShowSettings] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
+  const [confirmState, setConfirmState] = useState<ConfirmState>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [settings, setSettings] = useState<AppSettings>(() => ({
     preventTypingPassError: false,
     popupHelperDisabled: false,
@@ -32,16 +35,28 @@ export default function Home() {
   };
 
   const handleResetProgress = () => {
-    if (confirm("Reset lesson progress?")) {
-      resetProgress();
-      setProgress(loadProgress());
-    }
+    setConfirmState({
+      title: "Reset Progress",
+      message: "Reset lesson progress? This will clear your saved lesson position.",
+      onConfirm: () => {
+        resetProgress();
+        setProgress(loadProgress());
+        setConfirmState(null);
+        setNotice("Lesson progress has been reset.");
+      },
+    });
   };
 
   const handleResetStats = () => {
-    if (confirm("Reset all saved statistics?")) {
-      resetStats();
-    }
+    setConfirmState({
+      title: "Reset Statistics",
+      message: "Reset all saved statistics? This cannot be undone.",
+      onConfirm: () => {
+        resetStats();
+        setConfirmState(null);
+        setNotice("Statistics have been reset.");
+      },
+    });
   };
 
   return (
@@ -108,7 +123,7 @@ export default function Home() {
               <span className="card-dot" style={{ background: cardDotColor(false) }} />
             </div>
             <h2 className="mt-auto text-lg font-semibold" style={{ color: "var(--ink)" }}>
-              Practice
+              Practice I
             </h2>
             <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
               Random extra exercises to build speed and accuracy.
@@ -137,7 +152,7 @@ export default function Home() {
               Game
             </h2>
             <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
-              Word Rain typing game. Type falling Myanmar words before they drop.
+              Word Rain typing game. 3 levels, type falling Myanmar words before they drop.
             </p>
           </Link>
 
@@ -256,6 +271,51 @@ export default function Home() {
                 style={{ background: "var(--paper-2)", color: "var(--ink)" }}
               >
                 Reset statistics
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {confirmState && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4" style={{ background: "var(--overlay)" }}>
+          <div className="editorial-card w-full max-w-md p-6" style={{ borderColor: "var(--rule-solid)", background: "var(--paper)" }}>
+            <p className="eyebrow" style={{ color: "var(--soft)" }}>CONFIRM</p>
+            <h2 className="display-title mt-2 text-2xl" style={{ color: "var(--ink)" }}>{confirmState.title}</h2>
+            <p className="mt-3 text-[13px] leading-6" style={{ color: "var(--muted)" }}>{confirmState.message}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button
+                onClick={confirmState.onConfirm}
+                className="editorial-button px-4 py-2 text-[13px] font-medium"
+                style={{ background: "var(--accent)", color: "#fff", borderColor: "var(--accent)" }}
+              >
+                Confirm
+              </button>
+              <button
+                onClick={() => setConfirmState(null)}
+                className="editorial-button px-4 py-2 text-[13px]"
+                style={{ background: "var(--paper-2)", color: "var(--ink)" }}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {notice && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4" style={{ background: "var(--overlay)" }}>
+          <div className="editorial-card w-full max-w-md p-6" style={{ borderColor: "var(--rule-solid)", background: "var(--paper)" }}>
+            <p className="eyebrow" style={{ color: "var(--soft)" }}>NOTICE</p>
+            <h2 className="display-title mt-2 text-2xl" style={{ color: "var(--ink)" }}>Done</h2>
+            <p className="mt-3 text-[13px] leading-6" style={{ color: "var(--muted)" }}>{notice}</p>
+            <div className="mt-6">
+              <button
+                onClick={() => setNotice(null)}
+                className="editorial-button px-4 py-2 text-[13px] font-medium"
+                style={{ background: "var(--accent)", color: "#fff", borderColor: "var(--accent)" }}
+              >
+                OK
               </button>
             </div>
           </div>

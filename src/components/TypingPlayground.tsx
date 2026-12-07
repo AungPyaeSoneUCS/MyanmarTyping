@@ -393,14 +393,21 @@ export default function TypingPlayground({ mode }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, practiceCategory]);
 
+  // auto-dismiss lesson messages
+  useEffect(() => {
+    if (!messageVisible || !message) return;
+    const t = setTimeout(() => {
+      closeMessage();
+    }, 1800);
+    return () => clearTimeout(t);
+  }, [messageVisible, message, closeMessage]);
+
   // global key handler
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (messageVisible) {
-        if (e.key === "Enter" || e.key === "Escape" || e.key === " ") {
-          e.preventDefault();
-          closeMessage();
-        }
+        e.preventDefault();
+        closeMessage();
         return;
       }
       if (finishedAllRef.current) return;
@@ -507,7 +514,7 @@ export default function TypingPlayground({ mode }: Props) {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="eyebrow" style={{ color: "var(--soft)" }}>
-            {mode === "extra" ? "Extra Practice" : mode === "practice2" ? "Practice II" : "Lesson Mode"}
+            {mode === "extra" ? "Practice I" : mode === "practice2" ? "Practice II" : "Lesson Mode"}
           </p>
           <h1 className="display-title mt-1 text-[28px] leading-tight" style={{ color: "var(--ink)" }}>
             {mode === "extra"
@@ -608,7 +615,7 @@ export default function TypingPlayground({ mode }: Props) {
             className="editorial-button px-4 py-2 text-[13px] font-semibold"
             style={{ background: "var(--accent)", color: "var(--on-accent)", borderColor: "var(--accent)" }}
           >
-            Continue (Enter / Space)
+            Continue
           </button>
         </div>
       )}
