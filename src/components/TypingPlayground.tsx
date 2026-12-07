@@ -459,36 +459,36 @@ export default function TypingPlayground({ mode }: Props) {
   const activeChar = currentText[typed.length] ?? "";
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6" onClick={focusInput}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 md:py-8" onClick={focusInput}>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs uppercase tracking-[0.25em] text-emerald-200/60">
+          <p className="text-xs font-medium uppercase tracking-[0.25em]" style={{ color: "var(--accent-2)" }}>
             {mode === "extra" ? "Extra Practice" : "Lesson Mode"}
           </p>
-          <h1 className="text-2xl font-semibold text-emerald-50">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight md:text-3xl" style={{ color: "var(--text)" }}>
             {mode === "extra" ? "Random Practice" : `${difficulty.charAt(0).toUpperCase() + difficulty.slice(1)} Lesson ${lessonNumber}`}
           </h1>
           {mode === "lesson" && (
-            <p className="mt-1 text-sm text-emerald-100/60">
-              Exercise {Math.min(exerciseIdx, Math.max(exercises.length, 1))} / {exercises.length || 0}
-              {repeatsLeft > 0 ? ` · repeats left: ${repeatsLeft}` : ""}
+            <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
+              Exercise {Math.min(exerciseIdx, Math.max(exercises.length, 1))} of {exercises.length || 0}
+              {repeatsLeft > 0 ? <span className="ml-2 rounded-full px-2 py-0.5 text-xs" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>repeats left: {repeatsLeft}</span> : ""}
             </p>
           )}
         </div>
-        <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-emerald-800/60 bg-emerald-950/40 px-4 py-2 text-center">
-            <div className="text-[10px] uppercase tracking-wider text-emerald-200/60">Accuracy</div>
-            <div className="text-xl font-semibold" style={{ color: accuracyColor }}>
-              {accuracy.toFixed(2)}%
+        <div className="grid grid-cols-3 gap-3 sm:w-auto">
+          <div className="rounded-2xl px-4 py-3 text-center shadow-sm" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
+            <div className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Accuracy</div>
+            <div className="mt-1 text-2xl font-bold" style={{ color: accuracyColor }}>
+              {accuracy.toFixed(1)}%
             </div>
           </div>
-          <div className="rounded-xl border border-emerald-800/60 bg-emerald-950/40 px-4 py-2 text-center">
-            <div className="text-[10px] uppercase tracking-wider text-emerald-200/60">CPM</div>
-            <div className="text-xl font-semibold text-emerald-100">{cpm}</div>
+          <div className="rounded-2xl px-4 py-3 text-center shadow-sm" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
+            <div className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>CPM</div>
+            <div className="mt-1 text-2xl font-bold" style={{ color: "var(--text)" }}>{cpm}</div>
           </div>
-          <div className="rounded-xl border border-emerald-800/60 bg-emerald-950/40 px-4 py-2 text-center">
-            <div className="text-[10px] uppercase tracking-wider text-emerald-200/60">Status</div>
-            <div className={`text-sm font-semibold ${status === "error" ? "text-red-400" : status === "ok" ? "text-emerald-400" : "text-emerald-100/60"}`}>
+          <div className="rounded-2xl px-4 py-3 text-center shadow-sm" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
+            <div className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Status</div>
+            <div className={`mt-1 text-lg font-bold ${status === "error" ? "text-red-400" : status === "ok" ? "text-emerald-400" : ""}`} style={status === "idle" ? { color: "var(--muted)" } : undefined}>
               {status === "error" ? "Error" : status === "ok" ? "OK" : "Ready"}
             </div>
           </div>
@@ -497,20 +497,29 @@ export default function TypingPlayground({ mode }: Props) {
 
       {/* Message popup */}
       {messageVisible && message && (
-        <div className="rounded-2xl border border-amber-400/30 bg-amber-950/40 p-5 text-amber-50 shadow-lg">
-          <p className="mb-3 whitespace-pre-wrap text-lg leading-relaxed">{message}</p>
+        <div className="rounded-2xl p-5 shadow-lg" style={{ background: "rgba(120, 90, 20, 0.18)", border: "1px solid rgba(216,196,95,0.35)" }}>
+          <p className="mb-3 whitespace-pre-wrap text-lg leading-relaxed" style={{ color: "var(--text)" }}>{message}</p>
           <button
             onClick={closeMessage}
-            className="rounded-lg bg-amber-500/20 px-4 py-2 text-sm font-medium text-amber-100 hover:bg-amber-500/30"
+            className="rounded-lg px-4 py-2 text-sm font-semibold transition"
+            style={{ background: "rgba(216,196,95,0.2)", color: "var(--accent)", border: "1px solid rgba(216,196,95,0.35)" }}
           >
-            Continue (Enter)
+            Continue (Enter / Space)
           </button>
         </div>
       )}
 
       {/* Target text */}
-      <div className="rounded-2xl border border-emerald-800/50 bg-[#0f2a1a]/80 p-6 shadow-lg min-h-[140px]">
-        <p className="mb-3 text-xs uppercase tracking-[0.2em] text-emerald-200/50">Type this</p>
+      <div className="rounded-3xl p-6 shadow-lg md:p-8" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)", minHeight: 160 }}>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Type this</p>
+          <div className="h-2 flex-1 overflow-hidden rounded-full" style={{ background: "var(--input-bg)", maxWidth: 240 }}>
+            <div
+              className="h-full rounded-full transition-all"
+              style={{ width: `${currentText ? Math.min(100, (typed.length / currentText.length) * 100) : 0}%`, background: "linear-gradient(90deg, #34c77b, #d8c45f)" }}
+            />
+          </div>
+        </div>
         {currentText ? (
           <FollowUpText
             rawText={currentText}
@@ -520,24 +529,27 @@ export default function TypingPlayground({ mode }: Props) {
             isPopup={false}
           />
         ) : (
-          <p className="text-emerald-100/40">{finishedAllRef.current ? "All lessons completed." : "Loading..."}</p>
+          <p style={{ color: "var(--muted)" }}>{finishedAllRef.current ? "All lessons completed." : "Loading..."}</p>
         )}
       </div>
 
       {/* Typed input display */}
-      <div className="rounded-xl border border-emerald-800/40 bg-emerald-950/30 p-4">
-        <div className="mb-2 flex items-center justify-between">
-          <p className="text-xs uppercase tracking-[0.2em] text-emerald-200/50">Your typing</p>
+      <div className="rounded-2xl p-4 md:p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Your typing</p>
           <button
             onClick={handleSkip}
-            className="rounded-md px-3 py-1 text-xs text-emerald-100/60 hover:bg-emerald-800/30 hover:text-emerald-100"
+            className="rounded-md px-3 py-1.5 text-xs font-medium transition"
+            style={{ color: "var(--muted)", border: "1px solid transparent" }}
+            onMouseOver={(e) => { e.currentTarget.style.background = "var(--input-bg)"; }}
+            onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; }}
           >
             Skip line →
           </button>
         </div>
-        <div className="min-h-[40px] rounded-lg bg-black/20 px-3 py-2 font-mono text-xl text-emerald-50">
-          {typed}
-          <span className="animate-pulse text-emerald-300">|</span>
+        <div className="min-h-[48px] rounded-xl px-4 py-3 text-xl md:text-2xl" style={{ background: "var(--input-bg)", color: "var(--text)", border: "1px solid var(--border)" }}>
+          <span style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{typed}</span>
+          <span className="animate-pulse" style={{ color: "var(--accent-2)" }}>|</span>
         </div>
         {/* Hidden input to help mobile / focus */}
         <input
@@ -556,8 +568,8 @@ export default function TypingPlayground({ mode }: Props) {
         lastPressedCorrect={lastPressedCorrect}
       />
 
-      <p className="text-center text-xs text-emerald-100/40">
-        Tip: This trainer maps your physical English keyboard to Myanmar letters (same as the original app). Click anywhere and start typing.
+      <p className="text-center text-xs" style={{ color: "var(--muted)" }}>
+        Tip: Click anywhere and type with your English keyboard — it maps to Myanmar characters automatically.
       </p>
     </div>
   );

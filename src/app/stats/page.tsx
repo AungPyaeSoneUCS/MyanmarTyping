@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { loadProgress, loadStats, resetProgress, resetStats } from "@/lib/storage";
 import type { LessonProgress, StatisticEntry } from "@/lib/types";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function StatsPage() {
   const [stats, setStats] = useState<StatisticEntry[]>([]);
@@ -28,13 +29,16 @@ export default function StatsPage() {
   return (
     <main className="min-h-screen px-4 py-6">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-6 flex items-center justify-between">
+        <div className="mb-6 flex items-center justify-between gap-3">
           <Link href="/" className="text-sm text-emerald-100/70 hover:text-emerald-50">
             ← Back to menu
           </Link>
-          <span className="text-xs uppercase tracking-[0.2em] text-emerald-200/50">
-            Ultimate Myanmar Typing Wizard
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="hidden text-xs uppercase tracking-[0.2em] text-emerald-200/50 sm:inline">
+              Ultimate Myanmar Typing Wizard
+            </span>
+            <ThemeToggle />
+          </div>
         </div>
 
         <h1 className="mb-6 text-3xl font-semibold text-emerald-50">Your Statistics</h1>

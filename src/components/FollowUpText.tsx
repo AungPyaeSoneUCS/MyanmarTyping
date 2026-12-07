@@ -124,15 +124,15 @@ export default function FollowUpText({
 
   if (i < rawText.length) {
     chars.push(
-      <span key={`rest-${i}`} className="text-slate-100/90">
+      <span key={`rest-${i}`} style={{ color: "var(--text)", opacity: 0.85 }}>
         {rawText.slice(i)}
       </span>,
     );
   }
 
   return (
-    <div className={`whitespace-pre-wrap break-words leading-relaxed ${isPopup ? "text-2xl md:text-3xl" : "text-2xl md:text-4xl"}`}>
-      {chars.length > 0 ? chars : <span className="text-slate-400"> </span>}
+    <div className={`whitespace-pre-wrap break-words leading-relaxed ${isPopup ? "text-2xl md:text-3xl" : "text-2xl md:text-4xl"}`} style={{ fontFamily: '"Noto Sans Myanmar", "Noto Sans", sans-serif' }}>
+      {chars.length > 0 ? chars : <span style={{ color: "var(--muted)" }}> </span>}
     </div>
   );
 }

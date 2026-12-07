@@ -27,8 +27,8 @@ export default function Keyboard({
 
   return (
     <div className="w-full overflow-x-auto pb-2">
-      <div className="mx-auto min-w-[720px] max-w-5xl select-none rounded-2xl border border-emerald-900/40 bg-emerald-950/40 p-3 shadow-inner">
-        <div className="mb-2 flex items-center gap-4 text-xs text-emerald-100/70">
+      <div className="mx-auto min-w-[720px] max-w-5xl select-none rounded-2xl p-3 shadow-inner" style={{ background: "var(--kbd-bg)", border: "1px solid var(--border)" }}>
+        <div className="mb-3 flex flex-wrap items-center gap-4 text-xs" style={{ color: "var(--muted)" }}>
           <span className="inline-flex items-center gap-2">
             <span className="inline-block h-3 w-3 rounded bg-amber-400/80" /> Next key
           </span>
@@ -38,6 +38,7 @@ export default function Keyboard({
           <span className="inline-flex items-center gap-2">
             <span className="inline-block h-3 w-3 rounded bg-emerald-400/80" /> Finger guide
           </span>
+          <span className="ml-auto hidden sm:inline" style={{ opacity: 0.8 }}>Physical English keyboard → Myanmar</span>
         </div>
         <div className="flex flex-col gap-1.5">
           {KEY_ROWS.map((row, rowIdx) => (

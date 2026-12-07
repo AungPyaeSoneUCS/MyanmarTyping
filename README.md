@@ -1,0 +1,118 @@
+<div align="center">
+
+# ⌨️ Ultimate Myanmar Typing Wizard
+
+**A modern Myanmar typing trainer — practice, learn, and track your progress in the browser.**
+
+Built with **Next.js + TypeScript + Tailwind CSS** (recreated from the original Godot app).
+
+[Features](#-features) · [Install](#-install) · [Run](#-run) · [How to Use](#-how-to-use) · [PWA Install](#-install-as-an-app-pwa)
+
+</div>
+
+---
+
+## ✨ Features
+
+- **📚 Structured Lessons** — Step-by-step lessons (Basic → Intermediate → Advanced) with repeats, hints, and guided messages.
+- **⌨️ English → Myanmar Key Mapping** — Type with a physical English-layout keyboard; keys are mapped to Myanmar characters automatically (no Myanmar keyboard required).
+- **🎯 Real-time Feedback** — Correct/wrong highlighting, current-character cursor, and an on-screen keyboard with pending key & Shift hints.
+- **📊 Accuracy & Speed Tracking** — CPM and accuracy % saved per session (localStorage).
+- **🌗 Day / Night Mode** — Toggle light/dark theme (saved).
+- **📲 PWA Support** — Install as an app on desktop or mobile.
+- **💾 Local Progress** — Lesson progress and statistics stored locally in your browser.
+
+## 🧰 Tech Stack
+
+- [Next.js](https://nextjs.org/) (App Router) + [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+
+## ✅ Install
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) **18+** (LTS recommended)
+- npm
+
+### Setup
+
+```bash
+# clone the repo
+git clone https://github.com/AungPyaeSoneUCS/MyanmarTyping.git
+cd MyanmarTyping
+
+# install dependencies
+npm install
+```
+
+## ▶️ Run
+
+### Development
+
+```bash
+npm run dev
+```
+
+Open **http://localhost:3000**.
+
+### Production
+
+```bash
+npm run build
+npm start
+```
+
+Open **http://localhost:3000**.
+
+## 🕹️ How to Use
+
+1. Open the app in your browser.
+2. From the home screen choose:
+   - **Take Lesson** — continue structured lessons.
+   - **Practice** — random extra exercises.
+   - **Statistics** — view saved results.
+   - **Settings** — change typing options.
+3. Click the typing area and start typing.
+4. Use your **English keyboard** (physical layout). The app converts it to Myanmar characters automatically.
+5. Follow the on-screen keyboard: **amber = next key**, **blue = Shift key**.
+6. When a line is completed, the next exercise loads automatically. Lesson stats/progress are saved.
+
+### Settings
+
+- **Prevent typing past errors** — blocks advancing until the correct key is typed.
+- **Disable current character highlight** — hides the cursor highlight.
+- **Hide on-screen keyboard** — hides the keyboard helper.
+- **Reset progress/statistics** — clears local saved data.
+
+## 📲 Install as an App (PWA)
+
+1. Run/open the app in a supported browser (Chrome, Edge, etc.).
+2. Click **Install App** on the home screen (or use the browser's install menu).
+3. Launch it as a standalone app.
+
+> PWA install works best on **HTTPS** or **localhost**.
+
+## 📁 Project Structure
+
+```text
+.
+├── public/                 # fonts, icons, service worker, static assets
+├── src/
+│   ├── app/                # routes (/, /lesson, /practice, /stats)
+│   ├── components/         # typing UI, keyboard, theme toggle, PWA
+│   ├── data/lessons.json   # lesson content
+│   └── lib/                # keyboard mapping, lesson logic, storage
+├── godot-original/         # original Godot project (reference)
+├── package.json
+└── README.md
+```
+
+## 📝 Notes
+
+- The original Godot project is kept in `godot-original/` for reference.
+- Progress and stats are stored in browser `localStorage` (device/browser specific). 
+
+## 📄 License
+
+See repository assets/content for license details.
