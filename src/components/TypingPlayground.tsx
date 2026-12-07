@@ -8,7 +8,7 @@ import { getLessonData, getLessonFiles, getNextLesson, shuffle } from "@/lib/les
 import { loadProgress, loadSettings, saveProgress, saveStat } from "@/lib/storage";
 import type { Difficulty, LessonData } from "@/lib/types";
 
-type Mode = "lesson" | "extra";
+type Mode = "lesson" | "extra" | "practice2";
 
 interface Props {
   mode: Mode;
@@ -36,6 +36,7 @@ export default function TypingPlayground({ mode }: Props) {
     mode === "extra" ? "extra" : "basic",
   );
   const [lessonNumber, setLessonNumber] = useState<number>(1);
+  const [practiceCategory, setPracticeCategory] = useState<Exclude<Difficulty, "extra">>("basic");
   const [lessonData, setLessonData] = useState<LessonData | null>(null);
   const [exercises, setExercises] = useState<string[]>([]);
   const [exerciseIdx, setExerciseIdx] = useState(0);
@@ -219,6 +220,19 @@ export default function TypingPlayground({ mode }: Props) {
           lessonPosRef.current = 1;
         }
         return;
+      } else if (mode === "practice2") {
+        // loop same category
+        const diff = difficultyRef.current;
+        if (diff === "extra") return;
+        const files = getLessonFiles(diff);
+        lessonIdsRef.current = files.map((l) => l.id);
+        lessonPosRef.current = 0;
+        resetStats();
+        if (lessonIdsRef.current.length > 0) {
+          loadLessonByNumber(lessonIdsRef.current[0], diff);
+          lessonPosRef.current = 1;
+        }
+        return;
       } else {
         // finished all lessons in difficulty progression
         // try to move to next difficulty via progress
@@ -333,6 +347,19 @@ export default function TypingPlayground({ mode }: Props) {
       } else {
         showMessage("No extra lessons found.", () => {});
       }
+    } else if (mode === "practice2") {
+      const files = getLessonFiles(practiceCategory);
+      lessonIdsRef.current = files.map((l) => l.id);
+      lessonPosRef.current = 0;
+      difficultyRef.current = practiceCategory;
+      setDifficulty(practiceCategory);
+      if (lessonIdsRef.current.length > 0) {
+        const ln = lessonIdsRef.current[0];
+        lessonPosRef.current = 1;
+        loadLessonByNumber(ln, practiceCategory);
+      } else {
+        showMessage("No lessons found for this category.", () => {});
+      }
     } else {
       const prog = loadProgress();
       let targetLn = prog.lessonNumber;
@@ -364,7 +391,7 @@ export default function TypingPlayground({ mode }: Props) {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode]);
+  }, [mode, practiceCategory]);
 
   // global key handler
   useEffect(() => {
@@ -480,12 +507,14 @@ export default function TypingPlayground({ mode }: Props) {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="eyebrow" style={{ color: "var(--soft)" }}>
-            {mode === "extra" ? "Extra Practice" : "Lesson Mode"}
+            {mode === "extra" ? "Extra Practice" : mode === "practice2" ? "Practice II" : "Lesson Mode"}
           </p>
           <h1 className="display-title mt-1 text-[28px] leading-tight" style={{ color: "var(--ink)" }}>
-            {mode === "extra" ? "Random Practice" : `${difficulty.charAt(0).toUpperCase() + difficulty.slice(1)} Lesson ${lessonNumber}`}
+            {mode === "extra"
+              ? "Random Practice"
+              : `${difficulty.charAt(0).toUpperCase() + difficulty.slice(1)} Lesson ${lessonNumber}`}
           </h1>
-          {mode === "lesson" && (
+          {mode !== "extra" && (
             <p className="mt-2 text-[13px]" style={{ color: "var(--muted)" }}>
               Exercise {Math.min(exerciseIdx, Math.max(exercises.length, 1))} of {exercises.length || 0}
               {repeatsLeft > 0 ? (
@@ -497,6 +526,49 @@ export default function TypingPlayground({ mode }: Props) {
                 </span>
               ) : null}
             </p>
+          )}
+          {mode === "practice2" && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <label className="text-[12px]" style={{ color: "var(--muted)" }}>
+                Category
+                <select
+                  value={practiceCategory}
+                  onChange={(e) => setPracticeCategory(e.target.value as Exclude<Difficulty, "extra">)}
+                  className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
+                  style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
+                >
+                  <option value="basic">Basic</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                  <option value="professional">Professional</option>
+                </select>
+              </label>
+              <label className="text-[12px]" style={{ color: "var(--muted)" }}>
+                Lesson
+                <select
+                  value={lessonNumber}
+                  onChange={(e) => {
+                    const ln = Number(e.target.value);
+                    const files = getLessonFiles(practiceCategory);
+                    lessonIdsRef.current = files.map((l) => l.id);
+                    const idx = lessonIdsRef.current.indexOf(ln);
+                    lessonPosRef.current = idx >= 0 ? idx : 0;
+                    difficultyRef.current = practiceCategory;
+                    if (lessonIdsRef.current.length > 0) {
+                      const target = lessonIdsRef.current[lessonPosRef.current];
+                      lessonPosRef.current += 1;
+                      loadLessonByNumber(target, practiceCategory);
+                    }
+                  }}
+                  className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
+                  style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
+                >
+                  {getLessonFiles(practiceCategory).map((l) => (
+                    <option key={l.id} value={l.id}>Lesson {l.id}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
           )}
         </div>
         <div className="grid grid-cols-3 gap-2 sm:w-auto">

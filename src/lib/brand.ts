@@ -1,2 +1,2 @@
-export const APP_NAME = "Myanmar Typing Tutor";
-export const APP_SHORT_NAME = "Typing Tutor";
+export const APP_NAME = "Myanmar Unicode Typing";
+export const APP_SHORT_NAME = "Myanmar Typing";

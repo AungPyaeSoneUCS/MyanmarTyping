@@ -4,7 +4,7 @@ import type { Difficulty, LessonData } from "./types";
 const data = lessonsData as Record<string, LessonData[]>;
 
 export function getDifficulties(): Exclude<Difficulty, "extra">[] {
-  return ["basic", "intermediate", "advanced"];
+  return ["basic", "intermediate", "advanced", "professional"];
 }
 
 export function getLessonFiles(difficulty: Difficulty): LessonData[] {
@@ -34,6 +34,11 @@ export function getNextLesson(
     if (difficulty === "intermediate") {
       const nextList = getLessonFiles("advanced");
       if (nextList.length > 0) return { lessonNumber: 1, difficulty: "advanced" };
+      return null;
+    }
+    if (difficulty === "advanced") {
+      const nextList = getLessonFiles("professional");
+      if (nextList.length > 0) return { lessonNumber: 1, difficulty: "professional" };
       return null;
     }
     return null;

@@ -16,6 +16,8 @@ const defaultSettings: AppSettings = {
   highlightCurrentCharDisabled: false,
 };
 
+const VALID_DIFFICULTIES = new Set(["basic", "intermediate", "advanced", "professional"]);
+
 export function loadProgress(): LessonProgress {
   if (typeof window === "undefined") {
     return { lessonNumber: 1, difficulty: "basic", isFinished: false, lastTime: new Date().toISOString() };
@@ -23,7 +25,11 @@ export function loadProgress(): LessonProgress {
   try {
     const raw = localStorage.getItem(PROGRESS_KEY);
     if (!raw) throw new Error("no");
-    return JSON.parse(raw) as LessonProgress;
+    const parsed = JSON.parse(raw) as LessonProgress;
+    if (!VALID_DIFFICULTIES.has(parsed.difficulty) || typeof parsed.lessonNumber !== "number") {
+      throw new Error("invalid");
+    }
+    return parsed;
   } catch {
     return { lessonNumber: 1, difficulty: "basic", isFinished: false, lastTime: new Date().toISOString() };
   }

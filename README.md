@@ -1,10 +1,13 @@
-<div align="center">
+﻿<div align="center">
 
-# ⌨️ Myanmar Typing Tutor
+# ⌨️ Myanmar Unicode Typing
 
-**A modern Myanmar typing trainer — practice, learn, and track your progress in the browser.**
+**A modern Myanmar Unicode typing trainer — practice, learn, and track your progress in the browser.**
 
 Built with **Next.js + TypeScript + Tailwind CSS**.
+
+🌐 **Live:** https://myanmartypings.vercel.app/  
+👤 **GitHub:** https://github.com/AungPyaeSoneUCS
 
 [Features](#-features) · [Install](#-install) · [Run](#-run) · [How to Use](#-how-to-use) · [PWA Install](#-install-as-an-app-pwa)
 
@@ -14,8 +17,8 @@ Built with **Next.js + TypeScript + Tailwind CSS**.
 
 ## ✨ Features
 
-- **📚 Structured Lessons** — Step-by-step lessons (Basic → Intermediate → Advanced) with repeats, hints, and guided messages.
-- **⌨️ English → Myanmar Key Mapping** — Type with a physical English-layout keyboard; keys are mapped to Myanmar characters automatically (no Myanmar keyboard required).
+- **📚 5 Categories** — Structured lessons across **Basic, Intermediate, Advanced, Professional, and Extra Practice**.
+- **⌨️ English → Myanmar Key Mapping** — Type with a physical English-layout keyboard; keys are mapped to Myanmar Unicode characters automatically (no Myanmar keyboard required).
 - **🎯 Real-time Feedback** — Correct/wrong highlighting, current-character cursor, and an on-screen keyboard with pending key & Shift hints.
 - **📊 Accuracy & Speed Tracking** — CPM and accuracy % saved per session (localStorage).
 - **🌗 Day / Night Mode** — Toggle light/dark theme (saved).
@@ -38,22 +41,22 @@ Built with **Next.js + TypeScript + Tailwind CSS**.
 
 ### Setup
 
-```bash
+``bash
 # clone the repo
 git clone https://github.com/AungPyaeSoneUCS/MyanmarTyping.git
 cd MyanmarTyping
 
 # install dependencies
 npm install
-```
+``
 
 ## ▶️ Run
 
 ### Development
 
-```bash
+``bash
 npm run dev
-```
+``
 
 Open **http://localhost:3000**.
 
@@ -61,10 +64,10 @@ Open **http://localhost:3000**.
 
 ### Production
 
-```bash
+``bash
 npm run build
 npm start
-```
+``
 
 Open **http://localhost:3000**.
 
@@ -74,10 +77,11 @@ Open **http://localhost:3000**.
 
 1. Open the app in your browser.
 2. From the home screen choose:
-   - **Take Lesson** — continue structured lessons.
+   - **Take Lesson** — continue structured lessons (Basic → Intermediate → Advanced → Professional).
    - **Practice** — random extra exercises.
    - **Statistics** — view saved results.
    - **Settings** — change typing options.
+   - **About** — project and developer links.
 3. Click the typing area and start typing.
 4. Use your **English keyboard** (physical layout). The app converts it to Myanmar characters automatically.
 5. Follow the on-screen keyboard: **burnt tangerine = next key**, **blue = Shift key**.
@@ -104,23 +108,27 @@ The UI uses the editorial **Diagram Design** system: paper/ink surfaces, hairlin
 
 ## 📁 Project Structure
 
-```text
+``text
 .
 ├── public/                 # fonts, icons, service worker, static assets
 ├── src/
 │   ├── app/                # routes (/, /lesson, /practice, /stats)
 │   ├── components/         # typing UI, keyboard, theme toggle, PWA
-│   ├── data/lessons.json   # lesson content
+│   ├── data/lessons.json   # lesson content (5 categories)
 │   └── lib/                # keyboard mapping, lesson logic, storage
 ├── godot-original/         # original Godot project (reference)
 ├── package.json
 └── README.md
-```
+``
 
 ## 📝 Notes
 
-- The original Godot project is kept in `godot-original/` for reference.
-- Progress and stats are stored in browser `localStorage` (device/browser specific). 
+- The original Godot project is kept in godot-original/ for reference.
+- Progress and stats are stored in browser localStorage (device/browser specific). 
+
+## 👤 Author
+
+- **Aung Pyae Sone** — https://github.com/AungPyaeSoneUCS
 
 ## 📄 License
 

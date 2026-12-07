@@ -637,7 +637,157 @@
       "message": ""
     }
   ],
-  "advanced": [],
+  "advanced": [
+    {
+      "id": 1,
+      "texts": [
+        "တနင်္လာ၊ အင်္ဂါ၊ ဗုဒ္ဓဟူး၊ ကြာသပတေး၊ သောကြာ၊ စနေ၊ တနင်္ဂနွေ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 2,
+      "texts": [
+        "ကံကြမ္မာ၊ သုခ၊ ဒုက္ခ၊ ဥပေက္ခာ၊ အတ္တ၊ အနတ္တ၊ လက္ခဏာ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 3,
+      "texts": [
+        "ဥက္ကဋ္ဌ၊ ခြင်္သေ့၊ ပုံသဏ္ဌာန်၊ သတ္တဝါ၊ သစ္စာ၊ မေတ္တာ၊ ကမ္ဘာ၊"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 4,
+      "texts": [
+        "ထေရုပ္ပတ္တိ၊ စာရိတ္တ၊ သဒ္ဓါ၊ ဓမ္မတာ၊ အနန္တ၊ နိဗ္ဗာန်၊ မဇ္ဈိမ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 5,
+      "texts": [
+        "ဤ၊ ၎င်း၊ ၍၊ ၌၊ ၏။",
+        "ဤအရာ ဤစာအုပ် ဤခရီး ဤသို့ ကြားနာမှတ်သားဖူးပါသည်။",
+        "၎င်းတို့သည် ၎င်းတို့မှာ ၎င်းတို့တွင်။",
+        "ကျွန်ုပ်၌ သင်၌ ခင်ဗျား၌ အိမ်၌ ကျောင်း၌။",
+        "ကျွန်ုပ်၏ ကျွန်မ၏ သင်၏ ငါ၏ ခင်ဗျား၏။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 6,
+      "texts": [
+        "ဖေဖေ နေမကောင်း၍ ဒီနေ့ အလုပ်မသွားပါ။",
+        "အိပ်ယာထနောက်ကျ၍ မေမေဆူပါသည်။",
+        "မီးမလာ၍ ကျွန်တော်စောစောအိပ်ပါသည်။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 7,
+      "texts": [
+        "ဣတ္ထိယ၊ အဉ္ဇလီ၊ သဉ္ဇာ၊ မိတ္ထီလာ၊ အနိဋ္ဌာရုံ၊ ဣစ္ဆာသယ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 8,
+      "texts": [
+        "တက္ကသိုလ်၊ ဝင်္ကဘာ၊ ဝိမုတ္တိသုခ၊ ဟေတုပစ္စယော။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 9,
+      "texts": [
+        "သက္ကရာဇ်၊ ဧကရာဇ်ဘုရင်၊ ဗန္ဓုလ၊ ဝင်္ကဝုတ္တိ၊ အတိသယဝုတ္တိ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 10,
+      "texts": [
+        "သင်္ကြန်၊ သင်္ချာ၊ သင်္ဂဟ၊ သင်္ဃန်း၊ သင်္ဘော၊ အင်္ကျီ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 11,
+      "texts": [
+        "အဘိဓဇအဂ္ဂမဟာသဒ္ဓမ္မဇောတိက၊ အဘိဓဇမဟာရဋ္ဌဂုရု။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 12,
+      "texts": [
+        "အဂ္ဂမဟာသီရိသုဓမ္မမဏိဇောတဓရ၊ အဂ္ဂမဟာသီရိသုဓမ္မသိင်္ဂီ"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 13,
+      "texts": [
+        "အဂ္ဂမဟာဂန္ထဝါစကပဏ္ဍိတ၊ မဟာဓမ္မကထိကဗဟုဇနဟိတဓရ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    }
+  ],
   "extra": [
     {
       "id": 1,
@@ -1955,6 +2105,188 @@
         "စားပေသာလှ အုန်းခွက်ကယ်နှင့်လေး။",
         "ငုံ့လျက်ကိုယ်စီသာ၊ ဆုပ်ကာလွေးတော့သည်။",
         "ပြီးလျှင်ရေမရှာ၊ ခွေးသာကျွေးတော့သည်။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    }
+  ],
+  "professional": [
+    {
+      "id": 1,
+      "texts": [
+        "ယဿာနုဘာဝတော ယက္ခာ၊",
+        "နေဝ ဒဿေန္တိ ဘီသနံ။",
+        "ယဉှိစေဝါနုယုဉ္စန္တော၊",
+        "ရတ္တိန္ဒိဝ မတန္ဒိတော။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 2,
+      "texts": [
+        "သုခံ သုပတိ သုတ္တောစ၊",
+        "ပါပံ ကိဉ္စိ န ပဿတိ။",
+        "ဧဝမာဒိ ကုဏူပေတံ၊ ပရိတ္တံ တံ ဘဏာမဟေ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 3,
+      "texts": [
+        "ကရဏီယ မတ္ထ ကုသလေန၊",
+        "ယန္တ သန္တံ ပဒံ အဘိသမေစ္စ။",
+        "သက္ကော ဥဇူစ သုဟုဇူစ၊",
+        "သုဝစော စဿ မုဒု အနတိမာနီ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 4,
+      "texts": [
+        "သန္တုဿကော စ သုဘရော စ၊",
+        "အပ္ပကိစ္စောစ သလ္လဟုကဝုတ္တိ။",
+        "သန္တိန္ဒြိယောစ နိပကောစ၊",
+        "အပ္ပဂဗ္ဘော ကုလေသွ နနုဂိဒ္ဓေါ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 5,
+      "texts": [
+        "နစ ခုဒ္ဒ မာစရေ ကိဉ္စိ၊",
+        "ယေနဝိညူ ပရေ ဥပဝဒေယျုံ။",
+        "သုခိနော ဝ ခေမိနော ဟောန္တု၊",
+        "သဗ္ဗသတ္တာ ဘဝန္တု သုခိတတ္တာ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 6,
+      "texts": [
+        "ယေ ကေစိ ပါဏဘူတတ္ထိ၊",
+        "တသာဝါ ထာဝရာဝ နဝသေသာ။",
+        "ဒီဃာဝါ ယေဝ မဟန္တာ၊",
+        "မဇ္ဈိမာ ရဿကာ အဏုကထူလာ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 7,
+      "texts": [
+        "ဒိဋ္ဌာ ဝါယေဝ အဒိဋ္ဌာ၊",
+        "ယေဝ ဒူရေ ဝသန္တိ အဝိဒူရေ။",
+        "ဘူတာဝ သမ္ဘဝေသီဝ၊",
+        "သဗ္ဗသတ္တာ ဘဝန္တု သုခိတတ္တာ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 8,
+      "texts": [
+        "နပရော ပရံ နိကုဗ္ဗေထ၊",
+        "နာတိမညေထ ကတ္ထစိ။",
+        "နကိဉ္စိ ဗျာရောသနာ ပဋိဃသည၊",
+        "နာညမညဿ ဒုက္ခမိစ္ဆေယျ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 9,
+      "texts": [
+        "မာတာ ယထာ နိယံ ပုတ္တ၊",
+        "မာယုသာ ဧကပုတ္တ မနုရက္ခေ။",
+        "ဧဝမ္ပိ သဗ္ဗဘူတေသု၊",
+        "မာနသံ ဘာဝယေ အပရိမာဏံ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 10,
+      "texts": [
+        "မေတ္တဉ္စ သဗ္ဗလောကသ္မိံ၊",
+        "မာနသံ ဘာဝယေ အပရိမာဏံ။",
+        "ဥဒ္ဓံ အဓောစ တိရိယဉ္စ၊",
+        "အသမ္ဗာဓံ အဝေရ မသပတ္တံ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 11,
+      "texts": [
+        "တိဋ္ဌံ စရံ နိသိန္နောဝ၊",
+        "သယာနော ယာဝတဿ ဝိတမိဒ္ဓေါ။",
+        "ဧတံ သတိံ အဓိဋ္ဌေယျ၊",
+        "ဗြဟ္မ မေတ္တံ ဝိဟာရ မိဓ မာဟု။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 12,
+      "texts": [
+        "ဒိဋ္ဌိဉ္စ အနုပဂ္ဂမ္မ၊",
+        "သီလဝါ ဒဿနေ န သမ္ပန္နော။",
+        "ကာမေသု ဝိနယ ဂေဓံ၊",
+        "န ဟိ ဇာတုဂ္ဂဗ္ဘ သေယျ ပုန ရေတိ။"
+      ],
+      "repeats": 0,
+      "allowMistakes": 80,
+      "randomize": false,
+      "hideKeyboard": false,
+      "message": ""
+    },
+    {
+      "id": 13,
+      "texts": [
+        "အားလုံးကို ကျေးဇူးတင်ပါတယ်။",
+        "မြန်မာစာလက်ကွက် လေ့ကျင့်ခန်း ပြီးဆုံးပါပြီ။",
+        "အားလုံး ကျန်းမာချမ်းသာကြပါစေ။"
       ],
       "repeats": 0,
       "allowMistakes": 80,

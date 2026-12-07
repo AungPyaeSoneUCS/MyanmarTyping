@@ -1,4 +1,4 @@
-export type Difficulty = "basic" | "intermediate" | "advanced" | "extra";
+export type Difficulty = "basic" | "intermediate" | "advanced" | "professional" | "extra";
 
 export interface LessonData {
   id: number;
