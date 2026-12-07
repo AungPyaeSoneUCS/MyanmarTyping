@@ -393,15 +393,6 @@ export default function TypingPlayground({ mode }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, practiceCategory]);
 
-  // auto-dismiss lesson messages
-  useEffect(() => {
-    if (!messageVisible || !message) return;
-    const t = setTimeout(() => {
-      closeMessage();
-    }, 1800);
-    return () => clearTimeout(t);
-  }, [messageVisible, message, closeMessage]);
-
   // global key handler
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -612,22 +603,25 @@ export default function TypingPlayground({ mode }: Props) {
         </div>
       </div>
 
-      {/* Message popup */}
+      {/* Message dialog */}
       {messageVisible && message && (
-        <div
-          className="rounded-[8px] p-5"
-          style={{ background: "var(--accent-tint)", border: "1px solid var(--accent)" }}
-        >
-          <p className="callout mb-3 whitespace-pre-wrap text-[15px] leading-relaxed" style={{ color: "var(--ink)" }}>
-            {message}
-          </p>
-          <button
-            onClick={closeMessage}
-            className="editorial-button px-4 py-2 text-[13px] font-semibold"
-            style={{ background: "var(--accent)", color: "var(--on-accent)", borderColor: "var(--accent)" }}
-          >
-            Continue
-          </button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4" style={{ background: "var(--overlay)" }}>
+          <div className="editorial-card w-full max-w-lg p-6" style={{ borderColor: "var(--rule-solid)", background: "var(--paper)" }}>
+            <p className="eyebrow" style={{ color: "var(--soft)" }}>LESSON INFO</p>
+            <h2 className="display-title mt-2 text-2xl" style={{ color: "var(--ink)" }}>Before You Start</h2>
+            <p className="mt-3 whitespace-pre-wrap text-[14px] leading-7" style={{ color: "var(--muted)" }}>
+              {message}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button
+                onClick={closeMessage}
+                className="editorial-button px-4 py-2 text-[13px] font-medium"
+                style={{ background: "var(--accent)", color: "#fff", borderColor: "var(--accent)" }}
+              >
+                Continue
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
