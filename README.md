@@ -1,10 +1,10 @@
 <div align="center">
 
-# ⌨️ Ultimate Myanmar Typing Wizard
+# ⌨️ Myanmar Typing Tutor
 
 **A modern Myanmar typing trainer — practice, learn, and track your progress in the browser.**
 
-Built with **Next.js + TypeScript + Tailwind CSS** (recreated from the original Godot app).
+Built with **Next.js + TypeScript + Tailwind CSS**.
 
 [Features](#-features) · [Install](#-install) · [Run](#-run) · [How to Use](#-how-to-use) · [PWA Install](#-install-as-an-app-pwa)
 
