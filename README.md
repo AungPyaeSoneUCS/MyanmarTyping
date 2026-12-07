@@ -19,6 +19,7 @@ Built with **Next.js + TypeScript + Tailwind CSS**.
 - **🎯 Real-time Feedback** — Correct/wrong highlighting, current-character cursor, and an on-screen keyboard with pending key & Shift hints.
 - **📊 Accuracy & Speed Tracking** — CPM and accuracy % saved per session (localStorage).
 - **🌗 Day / Night Mode** — Toggle light/dark theme (saved).
+- **⛶ Full Screen** — Enter or exit browser full screen from the navbar for distraction-free practice.
 - **📲 PWA Support** — Install as an app on desktop or mobile.
 - **💾 Local Progress** — Lesson progress and statistics stored locally in your browser.
 

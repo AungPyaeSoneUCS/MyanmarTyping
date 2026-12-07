@@ -45,8 +45,10 @@ export default function InstallPwaButton({ className = "" }: { className?: strin
       <span
         className={`editorial-button inline-flex items-center gap-2 px-3 py-2 text-[13px] ${className}`}
         style={quietStyle}
+        aria-label="App installed"
       >
-        <span className="technical" aria-hidden="true">✓</span> Installed
+        <span className="technical" aria-hidden="true">✓</span>
+        <span className="hidden sm:inline">Installed</span>
       </span>
     );
   }
@@ -77,7 +79,7 @@ export default function InstallPwaButton({ className = "" }: { className?: strin
       className={`inline-flex items-center gap-2 rounded-[6px] px-3 py-2 text-[13px] font-semibold ${className}`}
       style={{ background: "var(--accent)", color: "var(--on-accent)", border: "1px solid var(--accent)" }}
     >
-      <span className="technical" aria-hidden="true">↓</span> Install App
+      <span className="technical" aria-hidden="true">↓</span> Install
     </button>
   );
 }

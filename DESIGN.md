@@ -57,7 +57,8 @@ The diagram guide uses 7–8px eyebrows; this app uses 10px so labels remain rea
 
 ## Layout and Components
 
-- **Navbar:** 56px tall, paper background, one hairline bottom border, small 4px-radius logo. Install and theme controls use 6px radii.
+- **Navbar:** sticky at the top of the viewport, 56px tall, paper background, one hairline bottom border, small 4px-radius logo. Install, full-screen, and theme controls use 6px radii and collapse to icons on small screens.
+- **Full screen:** the navbar control uses the browser Fullscreen API on the document root and reflects the active state (`aria-pressed`), with a safe no-op when the browser rejects the request.
 - **Home cards:** four columns on desktop, white card lift on paper, hairline border, 6px radius, no translate or shadow on hover. The first card is the single focal item: `accent-tint` fill with an `accent` border and dot.
 - **Stat cards:** compact 6px-radius cards; labels in mono eyebrow style; values in tabular mono. One best-result card may carry the accent.
 - **Typing surface:** framed container with an 8px radius and hairline rule; target text in Noto Sans Myanmar; progress bar is a plain 4px bar filled with `accent`.
