@@ -18,8 +18,17 @@ function nowIso() {
   return new Date().toISOString();
 }
 
+const defaultSettings = {
+  preventTypingPassError: false,
+  popupHelperDisabled: false,
+  highlightCurrentCharDisabled: false,
+};
+
 export default function TypingPlayground({ mode }: Props) {
-  const [settings] = useState(() => loadSettings());
+  const [settings, setSettings] = useState(defaultSettings);
+  useEffect(() => {
+    setSettings(loadSettings());
+  }, []);
   const [difficulty, setDifficulty] = useState<Exclude<Difficulty, "extra"> | "extra">(
     mode === "extra" ? "extra" : "basic",
   );
