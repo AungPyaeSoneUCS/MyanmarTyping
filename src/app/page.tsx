@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -43,10 +43,13 @@ export default function Home() {
   return (
     <main className="min-h-screen px-4 py-5 md:py-6">
       <div className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-5xl flex-col justify-center">
-        <div className="mb-6 flex w-full items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <img src="/favicon.png" alt="Logo" className="h-9 w-9 rounded-lg" />
-            <span className="hidden text-sm font-medium sm:inline" style={{ color: "var(--muted)" }}>Myanmar Typing Wizard</span>
+        <div className="mb-8 flex w-full items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <img src="/favicon.png" alt="Logo" className="h-10 w-10 rounded-xl" />
+            <div>
+              <h1 className="text-xl font-bold md:text-2xl" style={{ color: "var(--text)" }}>Myanmar Typing Wizard</h1>
+              <p className="text-xs" style={{ color: "var(--muted)" }}>Typing Trainer</p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <InstallPwaButton />
@@ -54,20 +57,10 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mb-8 text-center">
-          <p className="mb-3 text-xs uppercase tracking-[0.35em]" style={{ color: "var(--muted)" }}>
-            Browser Typing Trainer
-          </p>
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl" style={{ color: "var(--text)" }}>
-            Ultimate Myanmar
-            <span className="block" style={{ color: "var(--accent)" }}>Typing Wizard</span>
-          </h1>
-        </div>
-
-        <div className="mx-auto grid w-full max-w-4xl gap-4 md:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-6xl gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Link
             href="/lesson"
-            className="group rounded-3xl p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            className="group rounded-3xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
             style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}
           >
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-2xl" style={{ background: "rgba(91,209,140,0.12)" }}>📚</div>
@@ -86,7 +79,7 @@ export default function Home() {
 
           <Link
             href="/practice"
-            className="group rounded-3xl p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            className="group rounded-3xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
             style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}
           >
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-2xl" style={{ background: "rgba(216,196,95,0.12)" }}>⌨️</div>
@@ -100,7 +93,7 @@ export default function Home() {
 
           <Link
             href="/stats"
-            className="group rounded-3xl p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            className="group rounded-3xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
             style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}
           >
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-2xl" style={{ background: "rgba(120,180,255,0.12)" }}>📊</div>
@@ -114,7 +107,7 @@ export default function Home() {
 
           <button
             onClick={() => setShowSettings(true)}
-            className="group rounded-3xl p-6 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+            className="group rounded-3xl p-5 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
             style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}
           >
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-2xl" style={{ background: "rgba(180,140,255,0.12)" }}>⚙️</div>
