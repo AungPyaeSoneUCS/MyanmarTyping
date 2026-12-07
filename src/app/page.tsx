@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { loadProgress, loadSettings, saveSettings, resetProgress, resetStats, type AppSettings } from "@/lib/storage";
 import type { LessonProgress } from "@/lib/types";
@@ -8,13 +8,59 @@ import Navbar from "@/components/Navbar";
 
 const cardDotColor = (accent: boolean) => (accent ? "var(--accent)" : "var(--soft)");
 type ConfirmState = { title: string; message: string; onConfirm: () => void } | null;
+type NavDialog = { title: string; message: string; href: string } | null;
+
+const MENU_ITEMS = [
+  {
+    no: "01",
+    title: "Take Lesson",
+    desc: "Structured lessons across Basic, Intermediate, Advanced, and Professional.",
+    href: "/lesson",
+    accent: true,
+    message: "Learn step by step with guided lessons. Follow the keyboard hints, type the target text, and build correct Myanmar Unicode typing habits.",
+  },
+  {
+    no: "02",
+    title: "Practice I",
+    desc: "Random extra exercises to build speed and accuracy.",
+    href: "/practice",
+    accent: false,
+    message: "Practice with random extra exercises. This mode helps improve your speed and accuracy after learning the basics.",
+  },
+  {
+    no: "03",
+    title: "Practice II",
+    desc: "Pick a category and lesson to practice (Basic, Intermediate, Advanced, Professional).",
+    href: "/practice-2",
+    accent: false,
+    message: "Choose a category and lesson you want to practice. This mode is useful when you want to focus on a specific lesson.",
+  },
+  {
+    no: "04",
+    title: "Game",
+    desc: "Word Rain typing game. 3 levels, type falling Myanmar words before they drop.",
+    href: "/game",
+    accent: false,
+    message: "Learn by playing. Type the falling Myanmar words before they reach the bottom. Choose Level 1, 2, or 3 and try to beat your best score.",
+  },
+  {
+    no: "05",
+    title: "Statistics",
+    desc: "Review your accuracy and characters-per-minute history.",
+    href: "/stats",
+    accent: false,
+    message: "Check your learning progress. Review your saved accuracy and characters-per-minute results to see improvement.",
+  },
+] as const;
 
 export default function Home() {
+  const router = useRouter();
   const [progress, setProgress] = useState<LessonProgress | null>(null);
   const [showSettings, setShowSettings] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
   const [confirmState, setConfirmState] = useState<ConfirmState>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [navDialog, setNavDialog] = useState<NavDialog>(null);
   const [settings, setSettings] = useState<AppSettings>(() => ({
     preventTypingPassError: false,
     popupHelperDisabled: false,
@@ -92,82 +138,33 @@ export default function Home() {
         </header>
 
         <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-5">
-          <Link
-            href="/lesson"
-            className="editorial-card group flex min-h-[196px] flex-col p-5"
-            style={{ background: "var(--accent-tint)", borderColor: "var(--accent)" }}
-          >
-            <div className="flex items-center justify-between">
-              <span className="technical text-[11px]" style={{ color: "var(--muted)" }}>01</span>
-              <span className="card-dot" style={{ background: cardDotColor(true) }} />
-            </div>
-            <h2 className="mt-auto text-lg font-semibold" style={{ color: "var(--ink)" }}>
-              Take Lesson
-            </h2>
-            <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
-              Structured lessons across Basic, Intermediate, Advanced, and Professional.
-            </p>
-            {progress && (
-              <p
-                className="technical mt-4 inline-flex self-start rounded-[4px] border px-2 py-1 text-[11px]"
-                style={{ background: "var(--paper-2)", borderColor: "var(--rule)", color: "var(--muted)" }}
-              >
-                {progress.difficulty} / L{progress.lessonNumber} {progress.isFinished ? "done" : "active"}
+          {MENU_ITEMS.map((item) => (
+            <button
+              key={item.href}
+              onClick={() => setNavDialog({ title: item.title, message: item.message, href: item.href })}
+              className="editorial-card group flex min-h-[196px] flex-col p-5 text-left"
+              style={item.accent ? { background: "var(--accent-tint)", borderColor: "var(--accent)" } : undefined}
+            >
+              <div className="flex items-center justify-between">
+                <span className="technical text-[11px]" style={{ color: item.accent ? "var(--muted)" : "var(--soft)" }}>{item.no}</span>
+                <span className="card-dot" style={{ background: cardDotColor(item.accent) }} />
+              </div>
+              <h2 className="mt-auto text-lg font-semibold" style={{ color: "var(--ink)" }}>
+                {item.title}
+              </h2>
+              <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
+                {item.desc}
               </p>
-            )}
-          </Link>
-
-          <Link href="/practice" className="editorial-card group flex min-h-[196px] flex-col p-5">
-            <div className="flex items-center justify-between">
-              <span className="technical text-[11px]" style={{ color: "var(--soft)" }}>02</span>
-              <span className="card-dot" style={{ background: cardDotColor(false) }} />
-            </div>
-            <h2 className="mt-auto text-lg font-semibold" style={{ color: "var(--ink)" }}>
-              Practice I
-            </h2>
-            <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
-              Random extra exercises to build speed and accuracy.
-            </p>
-          </Link>
-
-          <Link href="/practice-2" className="editorial-card group flex min-h-[196px] flex-col p-5">
-            <div className="flex items-center justify-between">
-              <span className="technical text-[11px]" style={{ color: "var(--soft)" }}>03</span>
-              <span className="card-dot" style={{ background: cardDotColor(false) }} />
-            </div>
-            <h2 className="mt-auto text-lg font-semibold" style={{ color: "var(--ink)" }}>
-              Practice II
-            </h2>
-            <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
-              Pick a category and lesson to practice (Basic, Intermediate, Advanced, Professional).
-            </p>
-          </Link>
-
-          <Link href="/game" className="editorial-card group flex min-h-[196px] flex-col p-5">
-            <div className="flex items-center justify-between">
-              <span className="technical text-[11px]" style={{ color: "var(--soft)" }}>04</span>
-              <span className="card-dot" style={{ background: cardDotColor(false) }} />
-            </div>
-            <h2 className="mt-auto text-lg font-semibold" style={{ color: "var(--ink)" }}>
-              Game
-            </h2>
-            <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
-              Word Rain typing game. 3 levels, type falling Myanmar words before they drop.
-            </p>
-          </Link>
-
-          <Link href="/stats" className="editorial-card group flex min-h-[196px] flex-col p-5">
-            <div className="flex items-center justify-between">
-              <span className="technical text-[11px]" style={{ color: "var(--soft)" }}>05</span>
-              <span className="card-dot" style={{ background: cardDotColor(false) }} />
-            </div>
-            <h2 className="mt-auto text-lg font-semibold" style={{ color: "var(--ink)" }}>
-              Statistics
-            </h2>
-            <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
-              Review your accuracy and characters-per-minute history.
-            </p>
-          </Link>
+              {item.href === "/lesson" && progress && (
+                <p
+                  className="technical mt-4 inline-flex self-start rounded-[4px] border px-2 py-1 text-[11px]"
+                  style={{ background: "var(--paper-2)", borderColor: "var(--rule)", color: "var(--muted)" }}
+                >
+                  {progress.difficulty} / L{progress.lessonNumber} {progress.isFinished ? "done" : "active"}
+                </p>
+              )}
+            </button>
+          ))}
         </div>
 
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-[12px]" style={{ borderColor: "var(--rule)", color: "var(--muted)" }}>
@@ -185,6 +182,32 @@ export default function Home() {
           </div>
         </footer>
       </div>
+
+      {navDialog && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4" style={{ background: "var(--overlay)" }}>
+          <div className="editorial-card w-full max-w-md p-6" style={{ borderColor: "var(--rule-solid)", background: "var(--paper)" }}>
+            <p className="eyebrow" style={{ color: "var(--soft)" }}>LEARNING MODE</p>
+            <h2 className="display-title mt-2 text-2xl" style={{ color: "var(--ink)" }}>{navDialog.title}</h2>
+            <p className="mt-3 text-[13px] leading-6" style={{ color: "var(--muted)" }}>{navDialog.message}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <button
+                onClick={() => { const href = navDialog.href; setNavDialog(null); router.push(href); }}
+                className="editorial-button px-4 py-2 text-[13px] font-medium"
+                style={{ background: "var(--accent)", color: "#fff", borderColor: "var(--accent)" }}
+              >
+                Continue
+              </button>
+              <button
+                onClick={() => setNavDialog(null)}
+                className="editorial-button px-4 py-2 text-[13px]"
+                style={{ background: "var(--paper-2)", color: "var(--ink)" }}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showSettings && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" style={{ background: "var(--overlay)" }}>
