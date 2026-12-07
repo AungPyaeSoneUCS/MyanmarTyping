@@ -37,6 +37,14 @@ const MENU_ITEMS = [
   },
   {
     no: "04",
+    title: "Practice III",
+    desc: "Practice by Myanmar consonant groups (က, ခ, ဂ ...).",
+    href: "/practice-3",
+    accent: false,
+    message: "Practice III groups words and phrases by Myanmar consonants (က, ခ, ဂ ...). Pick a group and lesson to improve recognition and typing.",
+  },
+  {
+    no: "05",
     title: "Game",
     desc: "Word Rain typing game. 3 levels, type falling Myanmar words before they drop.",
     href: "/game",
@@ -44,7 +52,7 @@ const MENU_ITEMS = [
     message: "Learn by playing. Type the falling Myanmar words before they reach the bottom. Choose Level 1, 2, or 3 and try to beat your best score.",
   },
   {
-    no: "05",
+    no: "06",
     title: "Statistics",
     desc: "Review your accuracy and characters-per-minute history.",
     href: "/stats",
@@ -137,7 +145,7 @@ export default function Home() {
           </div>
         </header>
 
-        <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {MENU_ITEMS.map((item) => (
             <button
               key={item.href}
