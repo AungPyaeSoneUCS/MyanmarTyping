@@ -4,8 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { loadProgress, loadSettings, saveSettings, resetProgress, resetStats, type AppSettings } from "@/lib/storage";
 import type { LessonProgress } from "@/lib/types";
-import ThemeToggle from "@/components/ThemeToggle";
-import InstallPwaButton from "@/components/InstallPwaButton";
+import Navbar from "@/components/Navbar";
 
 export default function Home() {
   const [progress, setProgress] = useState<LessonProgress | null>(null);
@@ -41,23 +40,15 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen px-4 py-5 md:py-6">
-      <div className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-5xl flex-col justify-center">
-        <div className="mb-8 flex w-full items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <img src="/favicon.png" alt="Logo" className="h-10 w-10 rounded-xl" />
-            <div>
-              <h1 className="text-xl font-bold md:text-2xl" style={{ color: "var(--text)" }}>Myanmar Typing Wizard</h1>
-              <p className="text-xs" style={{ color: "var(--muted)" }}>Typing Trainer</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <InstallPwaButton />
-            <ThemeToggle />
-          </div>
+    <main className="min-h-screen">
+      <Navbar showInstall />
+      <div className="mx-auto flex w-full max-w-6xl flex-col px-4 py-8 md:py-10">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold md:text-3xl" style={{ color: "var(--text)" }}>Welcome</h2>
+          <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>Choose a mode to start typing practice.</p>
         </div>
 
-        <div className="mx-auto grid w-full max-w-6xl gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Link
             href="/lesson"
             className="group rounded-3xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
@@ -124,13 +115,14 @@ export default function Home() {
       </div>
 
       {showSettings && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-          <div className="w-full max-w-lg rounded-2xl border border-emerald-700/50 bg-[#102b1b] p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
+          <div className="w-full max-w-lg rounded-2xl p-6 shadow-2xl" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-xl font-semibold text-emerald-50">Settings</h3>
+              <h3 className="text-xl font-semibold" style={{ color: "var(--text)" }}>Settings</h3>
               <button
                 onClick={() => setShowSettings(false)}
-                className="rounded-md px-2 py-1 text-emerald-100/60 hover:bg-emerald-800/40 hover:text-emerald-50"
+                className="rounded-md px-2 py-1 hover:opacity-80"
+                style={{ color: "var(--muted)" }}
               >
                 ✕
               </button>
@@ -142,11 +134,12 @@ export default function Home() {
                   type="checkbox"
                   checked={settings.preventTypingPassError}
                   onChange={(e) => updateSetting("preventTypingPassError", e.target.checked)}
-                  className="mt-1 h-4 w-4 accent-emerald-500"
+                  className="mt-1 h-4 w-4"
+                  style={{ accentColor: "var(--accent)" }}
                 />
                 <span>
-                  <span className="block text-sm text-emerald-50">Prevent typing past errors</span>
-                  <span className="block text-xs text-emerald-100/55">
+                  <span className="block text-sm" style={{ color: "var(--text)" }}>Prevent typing past errors</span>
+                  <span className="block text-xs" style={{ color: "var(--muted)" }}>
                     Block the cursor from moving forward until the correct key is pressed.
                   </span>
                 </span>
@@ -157,11 +150,12 @@ export default function Home() {
                   type="checkbox"
                   checked={settings.highlightCurrentCharDisabled}
                   onChange={(e) => updateSetting("highlightCurrentCharDisabled", e.target.checked)}
-                  className="mt-1 h-4 w-4 accent-emerald-500"
+                  className="mt-1 h-4 w-4"
+                  style={{ accentColor: "var(--accent)" }}
                 />
                 <span>
-                  <span className="block text-sm text-emerald-50">Disable current character highlight</span>
-                  <span className="block text-xs text-emerald-100/55">
+                  <span className="block text-sm" style={{ color: "var(--text)" }}>Disable current character highlight</span>
+                  <span className="block text-xs" style={{ color: "var(--muted)" }}>
                     Turn off the cursor highlight on the target text.
                   </span>
                 </span>
@@ -172,27 +166,30 @@ export default function Home() {
                   type="checkbox"
                   checked={settings.popupHelperDisabled}
                   onChange={(e) => updateSetting("popupHelperDisabled", e.target.checked)}
-                  className="mt-1 h-4 w-4 accent-emerald-500"
+                  className="mt-1 h-4 w-4"
+                  style={{ accentColor: "var(--accent)" }}
                 />
                 <span>
-                  <span className="block text-sm text-emerald-50">Hide on-screen keyboard</span>
-                  <span className="block text-xs text-emerald-100/55">
+                  <span className="block text-sm" style={{ color: "var(--text)" }}>Hide on-screen keyboard</span>
+                  <span className="block text-xs" style={{ color: "var(--muted)" }}>
                     Hide the on-screen keyboard helper.
                   </span>
                 </span>
               </label>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-3 border-t border-emerald-800/40 pt-4">
+            <div className="mt-6 flex flex-wrap gap-3 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
               <button
                 onClick={handleResetProgress}
-                className="rounded-lg border border-emerald-700/50 px-3 py-2 text-sm text-emerald-100/80 hover:bg-emerald-800/30"
+                className="rounded-lg px-3 py-2 text-sm hover:opacity-80"
+                style={{ color: "var(--text)", border: "1px solid var(--border)", background: "var(--surface)" }}
               >
                 Reset lesson progress
               </button>
               <button
                 onClick={handleResetStats}
-                className="rounded-lg border border-emerald-700/50 px-3 py-2 text-sm text-emerald-100/80 hover:bg-emerald-800/30"
+                className="rounded-lg px-3 py-2 text-sm hover:opacity-80"
+                style={{ color: "var(--text)", border: "1px solid var(--border)", background: "var(--surface)" }}
               >
                 Reset statistics
               </button>

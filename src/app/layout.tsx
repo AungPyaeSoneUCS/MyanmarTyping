@@ -3,14 +3,14 @@ import "./globals.css";
 import PwaRegister from "@/components/PwaRegister";
 
 export const metadata: Metadata = {
-  title: "Ultimate Myanmar Typing Wizard",
+  title: "Myanmar Typing Tutor",
   description:
     "Practice Myanmar typing with guided lessons, exercises, and real-time keyboard feedback.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Myanmar Typing",
+    title: "Myanmar Typing Tutor",
   },
   icons: {
     icon: "/favicon.png",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#6366f1",
+  themeColor: "#22C55E",
 };
 
 const themeInitScript = `
