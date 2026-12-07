@@ -413,7 +413,7 @@ export default function TypingPlayground({ mode }: Props) {
       if (finishedAllRef.current) return;
       const target = e.target as HTMLElement;
       // allow typing even if our hidden input isn't focused; but ignore when a real input/button is used elsewhere
-      if (target && (target.tagName === "BUTTON" || target.tagName === "A" || target.tagName === "TEXTAREA")) {
+      if (target && (target.tagName === "BUTTON" || target.tagName === "A" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.tagName === "INPUT" || target.tagName === "OPTION")) {
         return;
       }
       if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -510,7 +510,14 @@ export default function TypingPlayground({ mode }: Props) {
   const activeChar = currentText[typed.length] ?? "";
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 md:py-4" onClick={focusInput}>
+    <div
+      className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 md:py-4"
+      onClick={(e) => {
+        const t = e.target as HTMLElement;
+        if (t && (t.tagName === "SELECT" || t.tagName === "OPTION" || t.tagName === "BUTTON" || t.tagName === "A" || t.tagName === "INPUT" || t.tagName === "LABEL")) return;
+        focusInput();
+      }}
+    >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="eyebrow" style={{ color: "var(--soft)" }}>
@@ -540,7 +547,11 @@ export default function TypingPlayground({ mode }: Props) {
                 Category
                 <select
                   value={practiceCategory}
-                  onChange={(e) => setPracticeCategory(e.target.value as Exclude<Difficulty, "extra">)}
+                  onChange={(e) => {
+                    const next = e.target.value as Exclude<Difficulty, "extra">;
+                    setPracticeCategory(next);
+                    setLessonNumber(1);
+                  }}
                   className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
                   style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
                 >
