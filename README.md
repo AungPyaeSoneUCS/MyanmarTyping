@@ -56,6 +56,8 @@ npm run dev
 
 Open **http://localhost:3000**.
 
+> The service worker is automatically disabled/unregistered in development so a cached old HTML document cannot cause React hydration errors. Hot reload will show code changes immediately.
+
 ### Production
 
 ```bash
@@ -64,6 +66,8 @@ npm start
 ```
 
 Open **http://localhost:3000**.
+
+> PWA offline/install support is enabled in the production build.
 
 ## 🕹️ How to Use
 
@@ -87,11 +91,11 @@ Open **http://localhost:3000**.
 
 ## 📲 Install as an App (PWA)
 
-1. Run/open the app in a supported browser (Chrome, Edge, etc.).
+1. Run the production build (`npm run build && npm start`) or open the deployed HTTPS site.
 2. Click **Install App** on the home screen (or use the browser's install menu).
 3. Launch it as a standalone app.
 
-> PWA install works best on **HTTPS** or **localhost**.
+> PWA install works best on **HTTPS** or **localhost**. The service worker is disabled in `npm run dev` to avoid stale cached pages.
 
 ## 📁 Project Structure
 

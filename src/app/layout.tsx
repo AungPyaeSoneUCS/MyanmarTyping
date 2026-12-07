@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { APP_NAME } from "@/lib/brand";
 import PwaRegister from "@/components/PwaRegister";
 
 export const metadata: Metadata = {
-  title: "Myanmar Typing Tutor",
+  title: APP_NAME,
   description:
     "Practice Myanmar typing with guided lessons, exercises, and real-time keyboard feedback.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Myanmar Typing Tutor",
+    title: APP_NAME,
   },
   icons: {
     icon: "/favicon.png",

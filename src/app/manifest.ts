@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { APP_NAME, APP_SHORT_NAME } from "@/lib/brand";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Myanmar Typing Tutor",
-    short_name: "Typing Tutor",
+    name: APP_NAME,
+    short_name: APP_SHORT_NAME,
     description:
       "Practice Myanmar typing with guided lessons, keyboard hints, and progress tracking.",
     start_url: "/",
