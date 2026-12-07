@@ -9,7 +9,7 @@ export default function LessonPage() {
     <main className="min-h-screen">
       <Navbar />
       <div className="mx-auto max-w-6xl px-4 pt-3">
-        <Link href="/" className="text-sm hover:underline" style={{ color: "var(--muted)" }}>
+        <Link href="/" className="technical text-[11px] hover:underline" style={{ color: "var(--link)" }}>
           ← Back to menu
         </Link>
       </div>

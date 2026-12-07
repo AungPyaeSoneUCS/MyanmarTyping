@@ -1,17 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { APP_NAME } from "@/lib/brand";
 import ThemeToggle from "@/components/ThemeToggle";
 import InstallPwaButton from "@/components/InstallPwaButton";
 
 export default function Navbar({ showInstall = false }: { showInstall?: boolean }) {
   return (
-    <header className="border-b" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
+    <header className="border-b" style={{ borderColor: "var(--rule)", background: "var(--paper)" }}>
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
         <Link href="/" className="flex items-center gap-2">
-          <img src="/favicon.png" alt="Logo" className="h-7 w-7 rounded-md" />
-          <span className="text-sm font-semibold sm:text-base" style={{ color: "var(--text)" }}>
+          <Image
+            src="/favicon.png"
+            alt="Logo"
+            width={28}
+            height={28}
+            className="h-7 w-7 rounded-[4px]"
+          />
+          <span className="text-sm font-semibold sm:text-base" style={{ color: "var(--ink)" }}>
             {APP_NAME}
           </span>
         </Link>

@@ -7,10 +7,9 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
 }
 
-const buttonStyle = {
-  background: "var(--surface)",
-  color: "var(--text)",
-  border: "1px solid var(--border)",
+const quietStyle = {
+  background: "var(--card)",
+  color: "var(--ink)",
 } as const;
 
 export default function InstallPwaButton({ className = "" }: { className?: string }) {
@@ -30,6 +29,8 @@ export default function InstallPwaButton({ className = "" }: { className?: strin
     window.addEventListener("appinstalled", onInstalled);
 
     if (window.matchMedia("(display-mode: standalone)").matches) {
+      // Detected after mount; the initial render must match the server.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setInstalled(true);
     }
 
@@ -41,16 +42,22 @@ export default function InstallPwaButton({ className = "" }: { className?: strin
 
   if (installed) {
     return (
-      <span className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm ${className}`} style={buttonStyle}>
-        <span aria-hidden="true">✅</span> App installed
+      <span
+        className={`editorial-button inline-flex items-center gap-2 px-3 py-2 text-[13px] ${className}`}
+        style={quietStyle}
+      >
+        <span className="technical" aria-hidden="true">✓</span> Installed
       </span>
     );
   }
 
   if (!deferred) {
     return (
-      <span className={`hidden items-center gap-2 rounded-xl px-3 py-2 text-sm sm:inline-flex ${className}`} style={buttonStyle}>
-        <span aria-hidden="true">📲</span> Install from browser menu
+      <span
+        className={`editorial-button hidden items-center gap-2 px-3 py-2 text-[13px] sm:inline-flex ${className}`}
+        style={quietStyle}
+      >
+        <span className="technical" aria-hidden="true">↗</span> Install via browser menu
       </span>
     );
   }
@@ -67,10 +74,10 @@ export default function InstallPwaButton({ className = "" }: { className?: strin
   return (
     <button
       onClick={install}
-      className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold transition hover:brightness-105 ${className}`}
-      style={{ background: "var(--accent)", color: "#ffffff", border: "1px solid var(--border)" }}
+      className={`inline-flex items-center gap-2 rounded-[6px] px-3 py-2 text-[13px] font-semibold ${className}`}
+      style={{ background: "var(--accent)", color: "var(--on-accent)", border: "1px solid var(--accent)" }}
     >
-      <span aria-hidden="true">⬇️</span> Install App
+      <span className="technical" aria-hidden="true">↓</span> Install App
     </button>
   );
 }

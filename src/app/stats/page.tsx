@@ -11,6 +11,8 @@ export default function StatsPage() {
   const [progress, setProgress] = useState<LessonProgress | null>(null);
 
   useEffect(() => {
+    // Read localStorage after mount to keep server and client markup identical.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setStats(loadStats());
     setProgress(loadProgress());
   }, []);
@@ -26,51 +28,70 @@ export default function StatsPage() {
 
   const recent = [...stats].reverse().slice(0, 30);
 
-  const cardStyle = { background: "var(--surface-strong)", border: "1px solid var(--border)" } as const;
-
   return (
     <main className="min-h-screen">
       <Navbar />
       <div className="mx-auto max-w-5xl px-4 py-6">
         <div className="mb-4">
-          <Link href="/" className="text-sm hover:underline" style={{ color: "var(--muted)" }}>
+          <Link
+            href="/"
+            className="technical text-[11px] hover:underline"
+            style={{ color: "var(--link)" }}
+          >
             ← Back to menu
           </Link>
         </div>
 
-        <h1 className="mb-6 text-3xl font-semibold" style={{ color: "var(--text)" }}>Your Statistics</h1>
+        <header className="mb-6">
+          <p className="eyebrow" style={{ color: "var(--soft)" }}>PROGRESS / STATISTICS</p>
+          <h1 className="display-title mt-2 text-[28px] leading-tight" style={{ color: "var(--ink)" }}>
+            Your Statistics
+          </h1>
+        </header>
 
-        <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl p-4" style={cardStyle}>
-            <div className="text-xs uppercase tracking-wider" style={{ color: "var(--muted)" }}>Average Accuracy</div>
-            <div className="mt-2 text-2xl font-semibold" style={{ color: "var(--text)" }}>{summary.avgAcc.toFixed(2)}%</div>
+        <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="editorial-card p-4">
+            <div className="eyebrow" style={{ color: "var(--soft)" }}>Average Accuracy</div>
+            <div className="technical mt-2 text-2xl" style={{ color: "var(--ink)" }}>
+              {summary.avgAcc.toFixed(2)}%
+            </div>
           </div>
-          <div className="rounded-xl p-4" style={cardStyle}>
-            <div className="text-xs uppercase tracking-wider" style={{ color: "var(--muted)" }}>Average CPM</div>
-            <div className="mt-2 text-2xl font-semibold" style={{ color: "var(--text)" }}>{Math.round(summary.avgCpm)}</div>
+          <div className="editorial-card p-4">
+            <div className="eyebrow" style={{ color: "var(--soft)" }}>Average CPM</div>
+            <div className="technical mt-2 text-2xl" style={{ color: "var(--ink)" }}>
+              {Math.round(summary.avgCpm)}
+            </div>
           </div>
-          <div className="rounded-xl p-4" style={cardStyle}>
-            <div className="text-xs uppercase tracking-wider" style={{ color: "var(--muted)" }}>Best CPM</div>
-            <div className="mt-2 text-2xl font-semibold" style={{ color: "var(--accent)" }}>{summary.bestCpm}</div>
+          <div
+            className="rounded-[6px] p-4"
+            style={{ background: "var(--accent-tint)", border: "1px solid var(--accent)" }}
+          >
+            <div className="eyebrow" style={{ color: "var(--muted)" }}>Best CPM</div>
+            <div className="technical mt-2 text-2xl" style={{ color: "var(--ink)" }}>
+              {summary.bestCpm}
+            </div>
           </div>
-          <div className="rounded-xl p-4" style={cardStyle}>
-            <div className="text-xs uppercase tracking-wider" style={{ color: "var(--muted)" }}>Best Accuracy</div>
-            <div className="mt-2 text-2xl font-semibold" style={{ color: "var(--accent)" }}>{summary.bestAcc.toFixed(2)}%</div>
+          <div className="editorial-card p-4">
+            <div className="eyebrow" style={{ color: "var(--soft)" }}>Best Accuracy</div>
+            <div className="technical mt-2 text-2xl" style={{ color: "var(--ink)" }}>
+              {summary.bestAcc.toFixed(2)}%
+            </div>
           </div>
         </div>
 
-        <div className="mb-6 rounded-xl p-5" style={cardStyle}>
-          <h2 className="mb-2 text-lg font-medium" style={{ color: "var(--text)" }}>Lesson Progress</h2>
+        <div className="editorial-card mb-6 p-5">
+          <p className="eyebrow" style={{ color: "var(--soft)" }}>CURRENT POSITION</p>
+          <h2 className="mt-2 text-lg font-semibold" style={{ color: "var(--ink)" }}>Lesson Progress</h2>
           {progress ? (
-            <p style={{ color: "var(--muted)" }}>
-              Current: <span style={{ color: "var(--text)" }}>{progress.difficulty}</span> · Lesson{" "}
-              <span style={{ color: "var(--text)" }}>{progress.lessonNumber}</span>{" "}
+            <p className="mt-2 text-[13px]" style={{ color: "var(--muted)" }}>
+              Current: <span style={{ color: "var(--ink)" }}>{progress.difficulty}</span> · Lesson{" "}
+              <span className="technical" style={{ color: "var(--ink)" }}>{progress.lessonNumber}</span>{" "}
               <span style={{ color: "var(--muted)" }}>
                 ({progress.isFinished ? "completed" : "in progress"})
               </span>
             </p>
           ) : (
-            <p style={{ color: "var(--muted)" }}>No progress yet.</p>
+            <p className="mt-2 text-[13px]" style={{ color: "var(--muted)" }}>No progress yet.</p>
           )}
           <div className="mt-4 flex gap-3">
             <button
@@ -80,8 +101,8 @@ export default function StatsPage() {
                   setProgress(loadProgress());
                 }
               }}
-              className="rounded-lg px-3 py-2 text-sm hover:opacity-80"
-              style={{ color: "var(--text)", border: "1px solid var(--border)", background: "var(--surface)" }}
+              className="editorial-button px-3 py-2 text-[13px]"
+              style={{ background: "var(--paper-2)", color: "var(--ink)" }}
             >
               Reset progress
             </button>
@@ -92,40 +113,43 @@ export default function StatsPage() {
                   setStats([]);
                 }
               }}
-              className="rounded-lg px-3 py-2 text-sm hover:opacity-80"
-              style={{ color: "var(--text)", border: "1px solid var(--border)", background: "var(--surface)" }}
+              className="editorial-button px-3 py-2 text-[13px]"
+              style={{ background: "var(--paper-2)", color: "var(--ink)" }}
             >
               Reset statistics
             </button>
           </div>
         </div>
 
-        <div className="rounded-xl p-5" style={cardStyle}>
-          <h2 className="mb-4 text-lg font-medium" style={{ color: "var(--text)" }}>Recent Sessions</h2>
+        <div className="editorial-card p-5">
+          <p className="eyebrow" style={{ color: "var(--soft)" }}>SESSION LOG</p>
+          <h2 className="mb-4 mt-2 text-lg font-semibold" style={{ color: "var(--ink)" }}>Recent Sessions</h2>
           {recent.length === 0 ? (
-            <p style={{ color: "var(--muted)" }}>No sessions recorded yet. Complete a lesson to see stats here.</p>
+            <p className="text-[13px]" style={{ color: "var(--muted)" }}>
+              No sessions recorded yet. Complete a lesson to see stats here.
+            </p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
-                <thead style={{ color: "var(--muted)" }}>
-                  <tr style={{ borderBottom: "1px solid var(--border)" }}>
-                    <th className="py-2 pr-4 font-medium">Time</th>
-                    <th className="py-2 pr-4 font-medium">Difficulty</th>
-                    <th className="py-2 pr-4 font-medium">Lesson</th>
-                    <th className="py-2 pr-4 font-medium">Accuracy</th>
-                    <th className="py-2 pr-4 font-medium">CPM</th>
+              <table className="w-full text-left text-[13px]">
+                <thead style={{ color: "var(--soft)" }}>
+                  <tr style={{ borderBottom: "1px solid var(--rule-solid)" }}>
+                    <th className="eyebrow py-2 pr-4">Time</th>
+                    <th className="eyebrow py-2 pr-4">Difficulty</th>
+                    <th className="eyebrow py-2 pr-4">Lesson</th>
+                    <th className="eyebrow py-2 pr-4">Accuracy</th>
+                    <th className="eyebrow py-2 pr-4">CPM</th>
                   </tr>
                 </thead>
                 <tbody>
                   {recent.map((s, i) => (
-                    <tr key={i} style={{ borderBottom: "1px solid var(--border)", color: "var(--text)" }}>
-                      <td className="py-2 pr-4" style={{ color: "var(--muted)" }}>
+                    <tr key={i} style={{ borderBottom: "1px solid var(--rule)", color: "var(--ink)" }}>
+                      <td className="technical py-2 pr-4" style={{ color: "var(--muted)" }}>
                         {new Date(s.timestamp).toLocaleString()}
                       </td>
                       <td className="py-2 pr-4 capitalize">{s.difficulty}</td>
-                      <td className="py-2 pr-4">{s.lessonNumber}</td>
-                      <td className="py-2 pr-4">{s.accuracy.toFixed(2)}%</td>
-                      <td className="py-2 pr-4">{s.charPerMin}</td>
+                      <td className="technical py-2 pr-4">{s.lessonNumber}</td>
+                      <td className="technical py-2 pr-4">{s.accuracy.toFixed(2)}%</td>
+                      <td className="technical py-2 pr-4">{s.charPerMin}</td>
                     </tr>
                   ))}
                 </tbody>

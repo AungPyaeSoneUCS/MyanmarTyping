@@ -19,13 +19,9 @@ export default function FollowUpText({
 }: Props) {
   const chars: React.ReactNode[] = [];
   let i = 0;
-  let wrong = false;
 
-  // Determine if we are currently in an error state at the cursor
-  // (mirrors the Godot logic: wrong stays true once a mismatch happens)
-  // We need to compute wrong state up to cursor
-  // But we also render char by char.
-  // Reproduce the original algorithm:
+  // Reproduce the original Godot algorithm: collect runs of correct and
+  // incorrect characters, then place the cursor at the current position.
   while (i < writtenText.length && i < rawText.length) {
     if (writtenText[i] === rawText[i]) {
       // correct
@@ -35,19 +31,24 @@ export default function FollowUpText({
         j++;
       }
       chars.push(
-        <span key={`c-${i}`} className="text-emerald-400">
+        <span key={`c-${i}`} style={{ color: "var(--ink)" }}>
           {rawText.slice(i, j)}
         </span>,
       );
       i = j;
-      wrong = false;
       continue;
     } else {
-      // wrong
-      wrong = true;
       if (rawText[i] === " ") {
         chars.push(
-          <span key={`w-${i}`} className="text-red-400">
+          <span
+            key={`w-${i}`}
+            style={{
+              color: "var(--accent)",
+              background: "var(--accent-tint)",
+              borderRadius: 2,
+              textDecoration: "underline",
+            }}
+          >
             _
           </span>,
         );
@@ -63,7 +64,15 @@ export default function FollowUpText({
           j++;
         }
         chars.push(
-          <span key={`w-${i}`} className="text-red-400">
+          <span
+            key={`w-${i}`}
+            style={{
+              color: "var(--accent)",
+              background: "var(--accent-tint)",
+              borderRadius: 2,
+              textDecoration: "underline",
+            }}
+          >
             {rawText.slice(i, j)}
           </span>,
         );
@@ -73,12 +82,7 @@ export default function FollowUpText({
     }
   }
 
-  // Determine if cursor is in wrong state at end of written text
-  const cursorInError =
-    writtenText.length > 0 &&
-    writtenText.length <= rawText.length &&
-    writtenText[writtenText.length - 1] !== rawText[writtenText.length - 1];
-  // But original tracks `wrong` flag across the whole scan including space cases; easier compute:
+  // Determine if the cursor is in an error state at the end of the written text.
   let isWrongAtCursor = false;
   {
     let k = 0;
@@ -109,10 +113,11 @@ export default function FollowUpText({
     chars.push(
       <span
         key={`cursor-${i}`}
-        className="current-char rounded-sm px-[1px] text-sky-200"
+        className="current-char px-[1px]"
         style={{
-          backgroundColor: "rgba(56, 120, 200, 0.45)",
-          textDecoration: "underline",
+          backgroundColor: "var(--ink-tint)",
+          color: "var(--ink)",
+          borderBottom: "1px solid var(--accent)",
           textUnderlineOffset: "4px",
         }}
       >
@@ -131,7 +136,10 @@ export default function FollowUpText({
   }
 
   return (
-    <div className={`whitespace-pre-wrap break-words leading-relaxed ${isPopup ? "text-2xl md:text-3xl" : "text-2xl md:text-3xl"}`} style={{ fontFamily: '"Noto Sans Myanmar", "Noto Sans", sans-serif' }}>
+    <div
+      className={`whitespace-pre-wrap break-words leading-relaxed ${isPopup ? "text-2xl md:text-3xl" : "text-2xl md:text-3xl"}`}
+      style={{ fontFamily: '"Noto Sans Myanmar", var(--font-geist, "Geist"), sans-serif' }}
+    >
       {chars.length > 0 ? chars : <span style={{ color: "var(--muted)" }}> </span>}
     </div>
   );

@@ -6,6 +6,8 @@ import { loadProgress, loadSettings, saveSettings, resetProgress, resetStats, ty
 import type { LessonProgress } from "@/lib/types";
 import Navbar from "@/components/Navbar";
 
+const cardDotColor = (accent: boolean) => (accent ? "var(--accent)" : "var(--soft)");
+
 export default function Home() {
   const [progress, setProgress] = useState<LessonProgress | null>(null);
   const [showSettings, setShowSettings] = useState(false);
@@ -16,6 +18,8 @@ export default function Home() {
   }));
 
   useEffect(() => {
+    // Read localStorage after mount to keep server and client markup identical.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProgress(loadProgress());
     setSettings(loadSettings());
   }, []);
@@ -43,86 +47,96 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar showInstall />
       <div className="mx-auto flex w-full max-w-6xl flex-col px-4 py-8 md:py-10">
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold md:text-3xl" style={{ color: "var(--text)" }}>Welcome</h2>
-          <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>Choose a mode to start typing practice.</p>
-        </div>
+        <header className="mb-6">
+          <p className="eyebrow" style={{ color: "var(--soft)" }}>TYPING TUTOR / HOME</p>
+          <h1 className="display-title mt-2 text-[28px] leading-tight" style={{ color: "var(--ink)" }}>
+            Welcome
+          </h1>
+          <p className="mt-2 text-[13px]" style={{ color: "var(--muted)" }}>
+            Choose a mode to start typing practice.
+          </p>
+        </header>
 
         <div className="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Link
             href="/lesson"
-            className="group rounded-3xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-            style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}
+            className="editorial-card group flex min-h-[196px] flex-col p-5"
+            style={{ background: "var(--accent-tint)", borderColor: "var(--accent)" }}
           >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-2xl" style={{ background: "rgba(91,209,140,0.12)" }}>📚</div>
-            <h2 className="text-xl font-semibold group-hover:opacity-90" style={{ color: "var(--text)" }}>
+            <div className="flex items-center justify-between">
+              <span className="technical text-[11px]" style={{ color: "var(--muted)" }}>01</span>
+              <span className="card-dot" style={{ background: cardDotColor(true) }} />
+            </div>
+            <h2 className="mt-auto flex items-center gap-2 text-lg font-semibold" style={{ color: "var(--ink)" }}>
               Take Lesson
             </h2>
-            <p className="mt-2 text-sm leading-6" style={{ color: "var(--muted)" }}>
+            <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
               Continue structured lessons from Basic to Intermediate with guided practice.
             </p>
             {progress && (
-              <p className="mt-4 inline-flex rounded-full px-3 py-1 text-xs" style={{ background: "var(--input-bg)", color: "var(--muted)", border: "1px solid var(--border)" }}>
-                Current: {progress.difficulty} · lesson {progress.lessonNumber} {progress.isFinished ? "(completed)" : "(in progress)"}
+              <p
+                className="technical mt-4 inline-flex self-start rounded-[4px] border px-2 py-1 text-[11px]"
+                style={{ background: "var(--paper-2)", borderColor: "var(--rule)", color: "var(--muted)" }}
+              >
+                {progress.difficulty} / L{progress.lessonNumber} {progress.isFinished ? "done" : "active"}
               </p>
             )}
           </Link>
 
-          <Link
-            href="/practice"
-            className="group rounded-3xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-            style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}
-          >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-2xl" style={{ background: "rgba(216,196,95,0.12)" }}>⌨️</div>
-            <h2 className="text-xl font-semibold group-hover:opacity-90" style={{ color: "var(--text)" }}>
+          <Link href="/practice" className="editorial-card group flex min-h-[196px] flex-col p-5">
+            <div className="flex items-center justify-between">
+              <span className="technical text-[11px]" style={{ color: "var(--soft)" }}>02</span>
+              <span className="card-dot" style={{ background: cardDotColor(false) }} />
+            </div>
+            <h2 className="mt-auto flex items-center gap-2 text-lg font-semibold" style={{ color: "var(--ink)" }}>
               Practice
             </h2>
-            <p className="mt-2 text-sm leading-6" style={{ color: "var(--muted)" }}>
+            <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
               Random extra exercises to build speed and accuracy.
             </p>
           </Link>
 
-          <Link
-            href="/stats"
-            className="group rounded-3xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-            style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}
-          >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-2xl" style={{ background: "rgba(120,180,255,0.12)" }}>📊</div>
-            <h2 className="text-xl font-semibold group-hover:opacity-90" style={{ color: "var(--text)" }}>
+          <Link href="/stats" className="editorial-card group flex min-h-[196px] flex-col p-5">
+            <div className="flex items-center justify-between">
+              <span className="technical text-[11px]" style={{ color: "var(--soft)" }}>03</span>
+              <span className="card-dot" style={{ background: cardDotColor(false) }} />
+            </div>
+            <h2 className="mt-auto flex items-center gap-2 text-lg font-semibold" style={{ color: "var(--ink)" }}>
               Statistics
             </h2>
-            <p className="mt-2 text-sm leading-6" style={{ color: "var(--muted)" }}>
+            <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
               Review your accuracy and characters-per-minute history.
             </p>
           </Link>
 
           <button
             onClick={() => setShowSettings(true)}
-            className="group rounded-3xl p-5 text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-            style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}
+            className="editorial-card group flex min-h-[196px] flex-col p-5 text-left"
           >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-2xl" style={{ background: "rgba(180,140,255,0.12)" }}>⚙️</div>
-            <h2 className="text-xl font-semibold group-hover:opacity-90" style={{ color: "var(--text)" }}>
+            <div className="flex items-center justify-between">
+              <span className="technical text-[11px]" style={{ color: "var(--soft)" }}>04</span>
+              <span className="card-dot" style={{ background: cardDotColor(false) }} />
+            </div>
+            <h2 className="mt-auto flex items-center gap-2 text-lg font-semibold" style={{ color: "var(--ink)" }}>
               Settings
             </h2>
-            <p className="mt-2 text-sm leading-6" style={{ color: "var(--muted)" }}>
+            <p className="mt-2 text-[13px] leading-5" style={{ color: "var(--muted)" }}>
               Adjust typing behavior, theme, and keyboard hints.
             </p>
           </button>
         </div>
-
-
       </div>
 
       {showSettings && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
-          <div className="w-full max-w-lg rounded-2xl p-6 shadow-2xl" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4" style={{ background: "var(--overlay)" }}>
+          <div className="editorial-card w-full max-w-lg p-6" style={{ borderColor: "var(--rule-solid)" }}>
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-xl font-semibold" style={{ color: "var(--text)" }}>Settings</h3>
+              <h2 className="display-title text-2xl" style={{ color: "var(--ink)" }}>Settings</h2>
               <button
                 onClick={() => setShowSettings(false)}
-                className="rounded-md px-2 py-1 hover:opacity-80"
-                style={{ color: "var(--muted)" }}
+                className="editorial-button px-2 py-1 text-sm"
+                style={{ background: "var(--paper-2)", color: "var(--muted)" }}
+                aria-label="Close settings"
               >
                 ✕
               </button>
@@ -138,7 +152,9 @@ export default function Home() {
                   style={{ accentColor: "var(--accent)" }}
                 />
                 <span>
-                  <span className="block text-sm" style={{ color: "var(--text)" }}>Prevent typing past errors</span>
+                  <span className="block text-[13px] font-medium" style={{ color: "var(--ink)" }}>
+                    Prevent typing past errors
+                  </span>
                   <span className="block text-xs" style={{ color: "var(--muted)" }}>
                     Block the cursor from moving forward until the correct key is pressed.
                   </span>
@@ -154,7 +170,9 @@ export default function Home() {
                   style={{ accentColor: "var(--accent)" }}
                 />
                 <span>
-                  <span className="block text-sm" style={{ color: "var(--text)" }}>Disable current character highlight</span>
+                  <span className="block text-[13px] font-medium" style={{ color: "var(--ink)" }}>
+                    Disable current character highlight
+                  </span>
                   <span className="block text-xs" style={{ color: "var(--muted)" }}>
                     Turn off the cursor highlight on the target text.
                   </span>
@@ -170,7 +188,9 @@ export default function Home() {
                   style={{ accentColor: "var(--accent)" }}
                 />
                 <span>
-                  <span className="block text-sm" style={{ color: "var(--text)" }}>Hide on-screen keyboard</span>
+                  <span className="block text-[13px] font-medium" style={{ color: "var(--ink)" }}>
+                    Hide on-screen keyboard
+                  </span>
                   <span className="block text-xs" style={{ color: "var(--muted)" }}>
                     Hide the on-screen keyboard helper.
                   </span>
@@ -178,18 +198,18 @@ export default function Home() {
               </label>
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-3 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
+            <div className="mt-6 flex flex-wrap gap-3 border-t pt-4" style={{ borderColor: "var(--rule)" }}>
               <button
                 onClick={handleResetProgress}
-                className="rounded-lg px-3 py-2 text-sm hover:opacity-80"
-                style={{ color: "var(--text)", border: "1px solid var(--border)", background: "var(--surface)" }}
+                className="editorial-button px-3 py-2 text-[13px]"
+                style={{ background: "var(--paper-2)", color: "var(--ink)" }}
               >
                 Reset lesson progress
               </button>
               <button
                 onClick={handleResetStats}
-                className="rounded-lg px-3 py-2 text-sm hover:opacity-80"
-                style={{ color: "var(--text)", border: "1px solid var(--border)", background: "var(--surface)" }}
+                className="editorial-button px-3 py-2 text-[13px]"
+                style={{ background: "var(--paper-2)", color: "var(--ink)" }}
               >
                 Reset statistics
               </button>

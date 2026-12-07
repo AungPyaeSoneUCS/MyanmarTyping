@@ -79,7 +79,7 @@ Open **http://localhost:3000**.
    - **Settings** — change typing options.
 3. Click the typing area and start typing.
 4. Use your **English keyboard** (physical layout). The app converts it to Myanmar characters automatically.
-5. Follow the on-screen keyboard: **amber = next key**, **blue = Shift key**.
+5. Follow the on-screen keyboard: **burnt tangerine = next key**, **blue = Shift key**.
 6. When a line is completed, the next exercise loads automatically. Lesson stats/progress are saved.
 
 ### Settings
@@ -96,6 +96,10 @@ Open **http://localhost:3000**.
 3. Launch it as a standalone app.
 
 > PWA install works best on **HTTPS** or **localhost**. The service worker is disabled in `npm run dev` to avoid stale cached pages.
+
+## 🎨 Design
+
+The UI uses the editorial **Diagram Design** system: paper/ink surfaces, hairline rules, 4/6/8px radii, no shadows, one burnt-tangerine accent, and an Instrument Serif + Geist + Geist Mono type split. See [DESIGN.md](DESIGN.md) for the token table and component rules.
 
 ## 📁 Project Structure
 
