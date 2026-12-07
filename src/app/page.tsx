@@ -41,12 +41,12 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen px-4 py-6 md:py-10">
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
+    <main className="min-h-screen px-4 py-5 md:py-6">
+      <div className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-5xl flex-col justify-center">
         <div className="mb-6 flex w-full items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <img src="/favicon.png" alt="Logo" className="h-9 w-9 rounded-lg" />
-            <span className="hidden text-sm font-medium text-emerald-100/70 sm:inline">Myanmar Typing Wizard</span>
+            <span className="hidden text-sm font-medium sm:inline" style={{ color: "var(--muted)" }}>Myanmar Typing Wizard</span>
           </div>
           <div className="flex items-center gap-2">
             <InstallPwaButton />
@@ -54,21 +54,17 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mb-10 text-center">
-          <p className="mb-3 text-xs uppercase tracking-[0.35em] text-emerald-200/60">
+        <div className="mb-8 text-center">
+          <p className="mb-3 text-xs uppercase tracking-[0.35em]" style={{ color: "var(--muted)" }}>
             Browser Typing Trainer
           </p>
-          <h1 className="text-4xl font-bold tracking-tight text-emerald-50 md:text-6xl">
+          <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl" style={{ color: "var(--text)" }}>
             Ultimate Myanmar
             <span className="block" style={{ color: "var(--accent)" }}>Typing Wizard</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base text-emerald-100/70">
-            Practice Myanmar typing with guided lessons, real-time keyboard hints, and progress tracking.
-            Recreated with Next.js from the original Godot app.
-          </p>
         </div>
 
-        <div className="grid w-full max-w-4xl gap-4 md:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-4xl gap-4 md:grid-cols-2">
           <Link
             href="/lesson"
             className="group rounded-3xl p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg"
@@ -131,14 +127,7 @@ export default function Home() {
           </button>
         </div>
 
-        <div className="mt-10 w-full max-w-4xl rounded-2xl px-5 py-4 text-sm" style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--muted)" }}>
-          <span style={{ color: "var(--text)", fontWeight: 600 }}>How it works: </span>
-          The app maps your physical English-layout keyboard to Myanmar characters (same mapping as the original Ultimate Myanmar Typing Wizard). No Myanmar keyboard installation required.
-        </div>
 
-        <footer className="mt-8 pb-4 text-center text-xs" style={{ color: "var(--muted)" }}>
-          Ultimate Myanmar Typing Wizard · Next.js web app · Works offline after install (PWA)
-        </footer>
       </div>
 
       {showSettings && (
