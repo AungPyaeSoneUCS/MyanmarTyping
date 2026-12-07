@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 
@@ -131,7 +131,7 @@ export default function FollowUpText({
   }
 
   return (
-    <div className={`whitespace-pre-wrap break-words leading-relaxed ${isPopup ? "text-2xl md:text-3xl" : "text-2xl md:text-4xl"}`} style={{ fontFamily: '"Noto Sans Myanmar", "Noto Sans", sans-serif' }}>
+    <div className={`whitespace-pre-wrap break-words leading-relaxed ${isPopup ? "text-2xl md:text-3xl" : "text-2xl md:text-3xl"}`} style={{ fontFamily: '"Noto Sans Myanmar", "Noto Sans", sans-serif' }}>
       {chars.length > 0 ? chars : <span style={{ color: "var(--muted)" }}> </span>}
     </div>
   );

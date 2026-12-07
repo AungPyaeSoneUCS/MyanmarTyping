@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { KEY_ROWS, FINGER_HINT_CHARS, keyForChar } from "@/lib/keyboard";
 
@@ -26,23 +26,23 @@ export default function Keyboard({
   const pendingShift = target?.shift ?? "";
 
   return (
-    <div className="w-full overflow-x-auto pb-2">
-      <div className="mx-auto min-w-[720px] max-w-5xl select-none rounded-2xl p-3 shadow-inner" style={{ background: "var(--kbd-bg)", border: "1px solid var(--border)" }}>
-        <div className="mb-3 flex flex-wrap items-center gap-4 text-xs" style={{ color: "var(--muted)" }}>
-          <span className="inline-flex items-center gap-2">
-            <span className="inline-block h-3 w-3 rounded bg-amber-400/80" /> Next key
+    <div className="w-full overflow-x-auto pb-1">
+      <div className="mx-auto min-w-[700px] max-w-5xl select-none rounded-2xl p-2.5 shadow-inner" style={{ background: "var(--kbd-bg)", border: "1px solid var(--border)" }}>
+        <div className="mb-2 flex flex-wrap items-center gap-3 text-[11px]" style={{ color: "var(--muted)" }}>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5 rounded bg-amber-400/80" /> Next key
           </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="inline-block h-3 w-3 rounded bg-sky-400/80" /> Shift
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5 rounded bg-sky-400/80" /> Shift
           </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="inline-block h-3 w-3 rounded bg-emerald-400/80" /> Finger guide
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-2.5 w-2.5 rounded bg-emerald-400/80" /> Finger guide
           </span>
-          <span className="ml-auto hidden sm:inline" style={{ opacity: 0.8 }}>Physical English keyboard → Myanmar</span>
+          <span className="ml-auto hidden md:inline" style={{ opacity: 0.8 }}>English keyboard → Myanmar</span>
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex flex-col gap-1">
           {KEY_ROWS.map((row, rowIdx) => (
-            <div key={rowIdx} className="flex gap-1.5">
+            <div key={rowIdx} className="flex gap-1">
               {row.map((key) => {
                 const isPending = pendingCode === key.code;
                 const isPendingShift =
@@ -80,7 +80,7 @@ export default function Keyboard({
                 return (
                   <div
                     key={key.code}
-                    className={`relative flex h-12 items-center justify-center rounded-lg border ${border} ${bg} ${shadow} px-1 transition-colors duration-100`}
+                    className={`relative flex h-10 items-center justify-center rounded-lg border ${border} ${bg} ${shadow} px-1 transition-colors duration-100`}
                     style={{ flex: width, minWidth: 0 }}
                   >
                     {key.special && key.code !== "Space" ? (

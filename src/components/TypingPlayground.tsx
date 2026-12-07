@@ -468,36 +468,36 @@ export default function TypingPlayground({ mode }: Props) {
   const activeChar = currentText[typed.length] ?? "";
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-6 md:py-8" onClick={focusInput}>
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 md:py-4" onClick={focusInput}>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.25em]" style={{ color: "var(--accent-2)" }}>
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em]" style={{ color: "var(--accent-2)" }}>
             {mode === "extra" ? "Extra Practice" : "Lesson Mode"}
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight md:text-3xl" style={{ color: "var(--text)" }}>
+          <h1 className="mt-1 text-xl font-bold tracking-tight md:text-2xl" style={{ color: "var(--text)" }}>
             {mode === "extra" ? "Random Practice" : `${difficulty.charAt(0).toUpperCase() + difficulty.slice(1)} Lesson ${lessonNumber}`}
           </h1>
           {mode === "lesson" && (
-            <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
+            <p className="mt-1 text-sm" style={{ color: "var(--muted)" }}>
               Exercise {Math.min(exerciseIdx, Math.max(exercises.length, 1))} of {exercises.length || 0}
-              {repeatsLeft > 0 ? <span className="ml-2 rounded-full px-2 py-0.5 text-xs" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>repeats left: {repeatsLeft}</span> : ""}
+              {repeatsLeft > 0 ? <span className="ml-2 rounded-full px-2 py-0.5 text-[11px]" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>repeats left: {repeatsLeft}</span> : ""}
             </p>
           )}
         </div>
-        <div className="grid grid-cols-3 gap-3 sm:w-auto">
-          <div className="rounded-2xl px-4 py-3 text-center shadow-sm" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
+        <div className="grid grid-cols-3 gap-2 sm:w-auto">
+          <div className="rounded-xl px-3 py-2 text-center shadow-sm" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
             <div className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Accuracy</div>
-            <div className="mt-1 text-2xl font-bold" style={{ color: accuracyColor }}>
+            <div className="mt-0.5 text-xl font-bold" style={{ color: accuracyColor }}>
               {accuracy.toFixed(1)}%
             </div>
           </div>
-          <div className="rounded-2xl px-4 py-3 text-center shadow-sm" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
+          <div className="rounded-xl px-3 py-2 text-center shadow-sm" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
             <div className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>CPM</div>
-            <div className="mt-1 text-2xl font-bold" style={{ color: "var(--text)" }}>{cpm}</div>
+            <div className="mt-0.5 text-xl font-bold" style={{ color: "var(--text)" }}>{cpm}</div>
           </div>
-          <div className="rounded-2xl px-4 py-3 text-center shadow-sm" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
+          <div className="rounded-xl px-3 py-2 text-center shadow-sm" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)" }}>
             <div className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: "var(--muted)" }}>Status</div>
-            <div className={`mt-1 text-lg font-bold ${status === "error" ? "text-red-400" : status === "ok" ? "text-emerald-400" : ""}`} style={status === "idle" ? { color: "var(--muted)" } : undefined}>
+            <div className={`mt-0.5 text-base font-bold ${status === "error" ? "text-red-400" : status === "ok" ? "text-emerald-400" : ""}`} style={status === "idle" ? { color: "var(--muted)" } : undefined}>
               {status === "error" ? "Error" : status === "ok" ? "OK" : "Ready"}
             </div>
           </div>
@@ -519,10 +519,10 @@ export default function TypingPlayground({ mode }: Props) {
       )}
 
       {/* Target text */}
-      <div className="rounded-3xl p-6 shadow-lg md:p-8" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)", minHeight: 160 }}>
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Type this</p>
-          <div className="h-2 flex-1 overflow-hidden rounded-full" style={{ background: "var(--input-bg)", maxWidth: 240 }}>
+      <div className="rounded-2xl p-4 shadow-lg md:p-5" style={{ background: "var(--surface-strong)", border: "1px solid var(--border)", minHeight: 110 }}>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Type this</p>
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ background: "var(--input-bg)", maxWidth: 220 }}>
             <div
               className="h-full rounded-full transition-all"
               style={{ width: `${currentText ? Math.min(100, (typed.length / currentText.length) * 100) : 0}%`, background: "linear-gradient(90deg, #6366f1, #22c55e)" }}
@@ -543,12 +543,12 @@ export default function TypingPlayground({ mode }: Props) {
       </div>
 
       {/* Typed input display */}
-      <div className="rounded-2xl p-4 md:p-5" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+      <div className="rounded-2xl p-3 md:p-4" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
         <div className="mb-2 flex items-center justify-between gap-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Your typing</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em]" style={{ color: "var(--muted)" }}>Your typing</p>
           <button
             onClick={handleSkip}
-            className="rounded-md px-3 py-1.5 text-xs font-medium transition"
+            className="rounded-md px-3 py-1 text-xs font-medium transition"
             style={{ color: "var(--muted)", border: "1px solid transparent" }}
             onMouseOver={(e) => { e.currentTarget.style.background = "var(--input-bg)"; }}
             onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; }}
@@ -556,7 +556,7 @@ export default function TypingPlayground({ mode }: Props) {
             Skip line →
           </button>
         </div>
-        <div className="min-h-[48px] rounded-xl px-4 py-3 text-xl md:text-2xl" style={{ background: "var(--input-bg)", color: "var(--text)", border: "1px solid var(--border)" }}>
+        <div className="min-h-[42px] rounded-xl px-4 py-2.5 text-lg md:text-xl" style={{ background: "var(--input-bg)", color: "var(--text)", border: "1px solid var(--border)" }}>
           <span style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{typed}</span>
           <span className="animate-pulse" style={{ color: "var(--accent-2)" }}>|</span>
         </div>
