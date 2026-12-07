@@ -62,7 +62,8 @@ export default function InstallPwaButton({ className = "" }: { className?: strin
   return (
     <button
       onClick={install}
-      className={`inline-flex items-center gap-2 rounded-lg border border-[#d8c45f]/40 bg-[#d8c45f]/10 px-3 py-2 text-sm font-medium text-[#f0e08a] hover:bg-[#d8c45f]/20 ${className}`}
+      className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110 ${className}`}
+      style={{ background: "var(--accent)" }}
     >
       <span aria-hidden="true">⬇️</span> Install App
     </button>

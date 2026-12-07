@@ -60,7 +60,7 @@ export default function Home() {
           </p>
           <h1 className="text-4xl font-bold tracking-tight text-emerald-50 md:text-6xl">
             Ultimate Myanmar
-            <span className="block text-[#e6d36a]">Typing Wizard</span>
+            <span className="block" style={{ color: "var(--accent)" }}>Typing Wizard</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base text-emerald-100/70">
             Practice Myanmar typing with guided lessons, real-time keyboard hints, and progress tracking.

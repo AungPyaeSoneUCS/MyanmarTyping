@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Practice Myanmar typing with guided lessons, keyboard hints, and progress tracking.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0f2a1a",
-    theme_color: "#1b5b2d",
+    background_color: "#1a2081",
+    theme_color: "#5865f2",
     orientation: "any",
     categories: ["education", "productivity"],
     icons: [

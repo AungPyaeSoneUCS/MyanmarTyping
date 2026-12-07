@@ -516,7 +516,7 @@ export default function TypingPlayground({ mode }: Props) {
           <div className="h-2 flex-1 overflow-hidden rounded-full" style={{ background: "var(--input-bg)", maxWidth: 240 }}>
             <div
               className="h-full rounded-full transition-all"
-              style={{ width: `${currentText ? Math.min(100, (typed.length / currentText.length) * 100) : 0}%`, background: "linear-gradient(90deg, #34c77b, #d8c45f)" }}
+              style={{ width: `${currentText ? Math.min(100, (typed.length / currentText.length) * 100) : 0}%`, background: "linear-gradient(90deg, #5865f2, #8ea1ff)" }}
             />
           </div>
         </div>
