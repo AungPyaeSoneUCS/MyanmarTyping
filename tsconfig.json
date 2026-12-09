@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "MyanmarUnicodeTyping", "MyanmarTypingGame", "godot-original"]
+  "exclude": ["node_modules", "myanmar-word", "MyanmarUnicodeTyping", "MyanmarTypingGame", "godot-original"]
 }

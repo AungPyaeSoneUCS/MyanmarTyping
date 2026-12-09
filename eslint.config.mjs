@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Separate MyanmarWords research project kept alongside the app.
+    "myanmar-word/**",
   ]),
 ]);
 

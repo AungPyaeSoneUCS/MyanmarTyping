@@ -6,10 +6,11 @@ import Keyboard from "./Keyboard";
 import { charFromCode } from "@/lib/keyboard";
 import { getLessonData, getLessonFiles, getNextLesson, shuffle } from "@/lib/lessons";
 import { loadProgress, loadSettings, saveProgress, saveStat } from "@/lib/storage";
+import { WORD_CATEGORIES, WORD_CATEGORY_LABELS, getWordLessons, type WordCategory } from "@/lib/myanmarWords";
 import type { Difficulty, LessonData } from "@/lib/types";
 import practice3Data from "@/data/practice3.json";
 
-type Mode = "lesson" | "extra" | "practice2" | "practice3";
+type Mode = "lesson" | "extra" | "practice2" | "practice3" | "words";
 type Practice3Map = Record<string, LessonData[]>;
 const PRACTICE3 = practice3Data as Practice3Map;
 const PRACTICE3_GROUPS = Object.keys(PRACTICE3);
@@ -42,6 +43,7 @@ export default function TypingPlayground({ mode }: Props) {
   const [lessonNumber, setLessonNumber] = useState<number>(1);
   const [practiceCategory, setPracticeCategory] = useState<Exclude<Difficulty, "extra">>("basic");
   const [practice3Group, setPractice3Group] = useState<string>(PRACTICE3_GROUPS[0] || "က");
+  const [wordCategory, setWordCategory] = useState<WordCategory>("nouns");
   const [lessonData, setLessonData] = useState<LessonData | null>(null);
   const [exercises, setExercises] = useState<string[]>([]);
   const [exerciseIdx, setExerciseIdx] = useState(0);
@@ -248,6 +250,16 @@ export default function TypingPlayground({ mode }: Props) {
           lessonPosRef.current = 1;
         }
         return;
+      } else if (mode === "words") {
+        const files = getWordLessons(wordCategory);
+        lessonIdsRef.current = files.map((l) => l.id);
+        lessonPosRef.current = 0;
+        resetStats();
+        if (lessonIdsRef.current.length > 0) {
+          loadLessonByNumber(lessonIdsRef.current[0], "extra", files);
+          lessonPosRef.current = 1;
+        }
+        return;
       } else {
         // finished all lessons in difficulty progression
         // try to move to next difficulty via progress
@@ -282,10 +294,13 @@ export default function TypingPlayground({ mode }: Props) {
     if (mode === "practice3") {
       const files = PRACTICE3[practice3Group] || [];
       loadLessonByNumber(ln, "extra", files);
+    } else if (mode === "words") {
+      const files = getWordLessons(wordCategory);
+      loadLessonByNumber(ln, "extra", files);
     } else {
       loadLessonByNumber(ln, diff);
     }
-  }, [loadLessonByNumber, mode, practice3Group, resetStats, showMessage]);
+  }, [loadLessonByNumber, mode, practice3Group, resetStats, showMessage, wordCategory]);
 
   useEffect(() => {
     // advanceLesson and loadLessonByNumber are mutually recursive, so the
@@ -318,12 +333,14 @@ export default function TypingPlayground({ mode }: Props) {
           // save stat
           const total = correctCountRef.current + wrongCountRef.current;
           const acc = total === 0 ? 100 : (correctCountRef.current / total) * 100;
+          const statDifficulty =
+            mode === "words" ? "words" : mode === "practice3" ? "practice3" : diff;
           saveStat({
             timestamp: nowIso(),
             accuracy: acc,
             charPerMin: cpmRef.current,
             lessonNumber: ln,
-            difficulty: diff,
+            difficulty: statDifficulty,
           });
           if (mode === "lesson" && diff !== "extra") {
             saveProgress({
@@ -391,6 +408,17 @@ export default function TypingPlayground({ mode }: Props) {
       } else {
         showMessage("No lessons found for this group.", () => {});
       }
+    } else if (mode === "words") {
+      const files = getWordLessons(wordCategory);
+      lessonIdsRef.current = files.map((l) => l.id);
+      lessonPosRef.current = 0;
+      if (lessonIdsRef.current.length > 0) {
+        const ln = lessonIdsRef.current[0];
+        lessonPosRef.current = 1;
+        loadLessonByNumber(ln, "extra", files);
+      } else {
+        showMessage("No word lessons found for this category.", () => {});
+      }
     } else {
       const prog = loadProgress();
       let targetLn = prog.lessonNumber;
@@ -422,7 +450,7 @@ export default function TypingPlayground({ mode }: Props) {
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, practiceCategory, practice3Group]);
+  }, [mode, practiceCategory, practice3Group, wordCategory]);
 
   // global key handler
   useEffect(() => {
@@ -543,14 +571,16 @@ export default function TypingPlayground({ mode }: Props) {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="eyebrow" style={{ color: "var(--soft)" }}>
-            {mode === "extra" ? "Practice I" : mode === "practice2" ? "Practice II" : mode === "practice3" ? "Practice III" : "Lesson Mode"}
+            {mode === "extra" ? "Practice I" : mode === "practice2" ? "Practice II" : mode === "practice3" ? "Practice III" : mode === "words" ? "Myanmar Words" : "Lesson Mode"}
           </p>
           <h1 className="display-title mt-1 text-[28px] leading-tight" style={{ color: "var(--ink)" }}>
             {mode === "extra"
               ? "Random Practice"
               : mode === "practice3"
                 ? `${practice3Group} Lesson ${lessonNumber}`
-                : `${difficulty.charAt(0).toUpperCase() + difficulty.slice(1)} Lesson ${lessonNumber}`}
+                : mode === "words"
+                  ? `${WORD_CATEGORY_LABELS[wordCategory].english} Words · Lesson ${lessonNumber}`
+                  : `${difficulty.charAt(0).toUpperCase() + difficulty.slice(1)} Lesson ${lessonNumber}`}
           </h1>
           {mode !== "extra" && (
             <p className="mt-2 text-[13px]" style={{ color: "var(--muted)" }}>
@@ -651,6 +681,53 @@ export default function TypingPlayground({ mode }: Props) {
                 >
                   {(PRACTICE3[practice3Group] || []).map((l) => (
                     <option key={l.id} value={l.id}>Lesson {l.id}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+          {mode === "words" && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <label className="text-[12px]" style={{ color: "var(--muted)" }}>
+                Category
+                <select
+                  value={wordCategory}
+                  onChange={(e) => {
+                    const next = e.target.value as WordCategory;
+                    setWordCategory(next);
+                    setLessonNumber(1);
+                  }}
+                  className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
+                  style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
+                >
+                  {WORD_CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {WORD_CATEGORY_LABELS[category].label} ({WORD_CATEGORY_LABELS[category].english})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="text-[12px]" style={{ color: "var(--muted)" }}>
+                Lesson
+                <select
+                  value={lessonNumber}
+                  onChange={(e) => {
+                    const ln = Number(e.target.value);
+                    const files = getWordLessons(wordCategory);
+                    lessonIdsRef.current = files.map((l) => l.id);
+                    const idx = lessonIdsRef.current.indexOf(ln);
+                    lessonPosRef.current = idx >= 0 ? idx : 0;
+                    if (lessonIdsRef.current.length > 0) {
+                      const target = lessonIdsRef.current[lessonPosRef.current];
+                      lessonPosRef.current += 1;
+                      loadLessonByNumber(target, "extra", files);
+                    }
+                  }}
+                  className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
+                  style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
+                >
+                  {getWordLessons(wordCategory).map((lesson) => (
+                    <option key={lesson.id} value={lesson.id}>Lesson {lesson.id}</option>
                   ))}
                 </select>
               </label>

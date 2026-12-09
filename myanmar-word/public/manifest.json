@@ -1,0 +1,25 @@
+{
+  "name": "MyanmarWord - မြန်မာစကားလုံးများ",
+  "short_name": "MyanmarWord",
+  "description": "Browse and search Myanmar words by part of speech. Research by AungPyaeSoneUCS.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#2f7d57",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -45,14 +45,30 @@ const MENU_ITEMS = [
   },
   {
     no: "05",
-    title: "Game",
-    desc: "Word Rain typing game. 3 levels, type falling Myanmar words before they drop.",
-    href: "/game",
+    title: "Myanmar Words",
+    desc: "Practice real dictionary words grouped by part of speech (nouns, verbs, adjectives ...).",
+    href: "/words",
     accent: false,
-    message: "Learn by playing. Type the falling Myanmar words before they reach the bottom. Choose Level 1, 2, or 3 and try to beat your best score.",
+    message: "Practice real Myanmar words from the word collection. Choose a part of speech (nouns, verbs, adjectives, adverbs, pronouns, conjunctions, particles, or postpositions) and type each lesson.",
   },
   {
     no: "06",
+    title: "Game I",
+    desc: "Word Rain typing game. 3 levels, type falling lesson words before they drop.",
+    href: "/game",
+    accent: false,
+    message: "Learn by playing. Type the falling lesson words before they reach the bottom. Choose Level 1, 2, or 3 and try to beat your best score.",
+  },
+  {
+    no: "07",
+    title: "Game II",
+    desc: "Myanmar word game. 4 levels built by part of speech and word difficulty.",
+    href: "/game-2",
+    accent: false,
+    message: "A second word game uses the Myanmar word collection. Each level draws from a different part of speech, from short connectors to long nouns, with its own speed and best score.",
+  },
+  {
+    no: "08",
     title: "Statistics",
     desc: "Review your accuracy and characters-per-minute history.",
     href: "/stats",
@@ -145,7 +161,7 @@ export default function Home() {
           </div>
         </header>
 
-        <div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {MENU_ITEMS.map((item) => (
             <button
               key={item.href}
@@ -177,7 +193,7 @@ export default function Home() {
 
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-[12px]" style={{ borderColor: "var(--rule)", color: "var(--muted)" }}>
           <p>
-            5 categories: Basic, Intermediate, Advanced, Professional, Extra Practice.
+            Lessons in Basic, Intermediate, Advanced, Professional, and Extra Practice.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a href="https://myanmartypings.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: "var(--link)" }}>
@@ -369,7 +385,7 @@ export default function Home() {
             </div>
             <div className="space-y-3 text-[13px]" style={{ color: "var(--muted)" }}>
               <p style={{ color: "var(--ink)" }} className="font-medium">Myanmar Unicode Typing</p>
-              <p>Practice Myanmar Unicode typing with guided lessons, practice modes, and a typing game.</p>
+              <p>Practice Myanmar Unicode typing with guided lessons, practice modes, word practice, and two typing games.</p>
               <div className="border-t pt-3 space-y-2" style={{ borderColor: "var(--rule)" }}>
                 <p>
                   <span style={{ color: "var(--soft)" }}>GitHub: </span>

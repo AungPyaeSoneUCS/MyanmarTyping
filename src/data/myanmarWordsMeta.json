@@ -1,0 +1,51 @@
+{
+  "source": "MyanmarWords research data (myanmar-word/json-files)",
+  "categories": {
+    "nouns": {
+      "label": "နာမ်",
+      "english": "Nouns",
+      "words": 400
+    },
+    "verbs": {
+      "label": "ကြိယာ",
+      "english": "Verbs",
+      "words": 320
+    },
+    "adverbs": {
+      "label": "ကြိယာဝိသေသန",
+      "english": "Adverbs",
+      "words": 200
+    },
+    "adjectives": {
+      "label": "နာမဝိသေသန",
+      "english": "Adjectives",
+      "words": 200
+    },
+    "pronouns": {
+      "label": "နာမ်စား",
+      "english": "Pronouns",
+      "words": 114
+    },
+    "conjunctions": {
+      "label": "သမ္ဗန္ဓ",
+      "english": "Conjunctions",
+      "words": 151
+    },
+    "particles": {
+      "label": "ပစ္စည်း",
+      "english": "Particles",
+      "words": 115
+    },
+    "postpositions": {
+      "label": "ဝိဘတ်",
+      "english": "Postpositions",
+      "words": 85
+    }
+  },
+  "game": {
+    "short": 240,
+    "descriptions": 260,
+    "actions": 300,
+    "nouns": 300
+  }
+}

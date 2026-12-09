@@ -18,6 +18,8 @@ Built with **Next.js + TypeScript + Tailwind CSS**.
 ## ✨ Features
 
 - **📚 5 Categories** — Structured lessons across **Basic, Intermediate, Advanced, Professional, and Extra Practice**.
+- **📝 Myanmar Word Practice** — Type real dictionary words grouped by part of speech: nouns, verbs, adjectives, adverbs, pronouns, conjunctions, particles, and postpositions.
+- **🌧️ Two Word Games** — **Game I** uses lesson words with three speed levels. **Game II** uses the Myanmar word collection with four part-of-speech levels and saved best scores.
 - **⌨️ English → Myanmar Key Mapping** — Type with a physical English-layout keyboard; keys are mapped to Myanmar Unicode characters automatically (no Myanmar keyboard required).
 - **🎯 Real-time Feedback** — Correct/wrong highlighting, current-character cursor, and an on-screen keyboard with pending key & Shift hints.
 - **📊 Accuracy & Speed Tracking** — CPM and accuracy % saved per session (localStorage).
@@ -78,7 +80,9 @@ Open **http://localhost:3000**.
 1. Open the app in your browser.
 2. From the home screen choose:
    - **Take Lesson** — continue structured lessons (Basic → Intermediate → Advanced → Professional).
-   - **Practice** — random extra exercises.
+   - **Practice I / II / III** — random exercises, category lessons, or consonant-group lessons.
+   - **Myanmar Words** — type real words grouped by part of speech.
+   - **Game I / Game II** — falling-word typing games with saved best scores.
    - **Statistics** — view saved results.
    - **Settings** — change typing options.
    - **About** — project and developer links.
@@ -111,11 +115,13 @@ The UI uses the editorial **Diagram Design** system: paper/ink surfaces, hairlin
 ``text
 .
 ├── public/                 # fonts, icons, service worker, static assets
+├── scripts/                # word-data generator for the Myanmar word modes
 ├── src/
-│   ├── app/                # routes (/, /lesson, /practice, /stats)
-│   ├── components/         # typing UI, keyboard, theme toggle, PWA
-│   ├── data/lessons.json   # lesson content (5 categories)
-│   └── lib/                # keyboard mapping, lesson logic, storage
+│   ├── app/                # routes (/, /lesson, /practice, /practice-2, /practice-3, /words, /game, /game-2, /stats)
+│   ├── components/         # typing UI, word game, keyboard, theme toggle, PWA
+│   ├── data/               # lesson content + generated Myanmar word data
+│   └── lib/                # keyboard mapping, lesson logic, word data, storage
+├── myanmar-word/           # MyanmarWords research data (source for word modes)
 ├── godot-original/         # original Godot project (reference)
 ├── package.json
 └── README.md
@@ -124,6 +130,7 @@ The UI uses the editorial **Diagram Design** system: paper/ink surfaces, hairlin
 ## 📝 Notes
 
 - The original Godot project is kept in godot-original/ for reference.
+- The Myanmar word practice and Game II data are generated from `myanmar-word/json-files` with `npm run generate:words`.
 - Progress and stats are stored in browser localStorage (device/browser specific). 
 
 ## 👤 Author
