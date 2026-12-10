@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import FollowUpText from "./FollowUpText";
 import Keyboard from "./Keyboard";
-import { charFromCode } from "@/lib/keyboard";
+import { charFromCode, convertStr } from "@/lib/keyboard";
 import { getLessonData, getLessonFiles, getNextLesson, shuffle } from "@/lib/lessons";
 import { loadProgress, loadSettings, saveProgress, saveStat } from "@/lib/storage";
 import { WORD_CATEGORIES, WORD_CATEGORY_LABELS, getWordLessons, type WordCategory } from "@/lib/myanmarWords";
@@ -68,6 +68,7 @@ export default function TypingPlayground({ mode }: Props) {
   // keyboard feedback
   const [lastPressedCode, setLastPressedCode] = useState<string | null>(null);
   const [lastPressedCorrect, setLastPressedCorrect] = useState<boolean | null>(null);
+  const [typingFocused, setTypingFocused] = useState(false);
 
   // lesson queue
   const lessonIdsRef = useRef<number[]>([]);
@@ -82,6 +83,7 @@ export default function TypingPlayground({ mode }: Props) {
   const typedRef = useRef("");
   const finishedAllRef = useRef(false);
   const pendingNextRef = useRef<(() => void) | null>(null);
+  const lastHandledKeyAtRef = useRef(0);
 
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -369,6 +371,101 @@ export default function TypingPlayground({ mode }: Props) {
     }
   }, [mode, resetStats]);
 
+  // Applies one Myanmar character at the current position. Shared by the
+  // physical-keyboard handler and the raw text-input fallback below.
+  const typeCharacter = useCallback(
+    (mmChar: string, code?: string) => {
+      const curText = currentTextRef.current;
+      if (!curText) return;
+
+      const curTyped = typedRef.current;
+      const pos = curTyped.length;
+      if (pos >= curText.length) return;
+
+      const expected = curText[pos];
+      const isCorrect = mmChar === expected;
+
+      if (code) {
+        setLastPressedCode(code);
+        setLastPressedCorrect(isCorrect);
+      }
+
+      if (isCorrect) {
+        correctCountRef.current += 1;
+        setCorrectCount(correctCountRef.current);
+        recordTime();
+      } else {
+        wrongCountRef.current += 1;
+        setWrongCount(wrongCountRef.current);
+        recordTime();
+        // if prevent typing pass error, don't advance
+        if (settings.preventTypingPassError) {
+          setStatus("error");
+          return;
+        }
+      }
+
+      const nextTyped = curTyped + mmChar;
+      typedRef.current = nextTyped;
+      setTyped(nextTyped);
+      setStatus(curText.startsWith(nextTyped) ? "ok" : "error");
+
+      // completed line?
+      if (nextTyped === curText) {
+        // small delay so user sees the completed state
+        setTimeout(() => {
+          finishCurrentLine();
+        }, 150);
+      }
+    },
+    [finishCurrentLine, recordTime, settings.preventTypingPassError],
+  );
+
+  // Fallback for on-screen/virtual keyboards that report typed text instead of
+  // a physical key code (mobile keyboards, IME input, etc.).
+  const typeRawText = useCallback(
+    (raw: string) => {
+      for (const ch of raw) {
+        const before = typedRef.current;
+        typeCharacter(convertStr(ch));
+        if (typedRef.current === before) break;
+      }
+    },
+    [typeCharacter],
+  );
+
+  // Keep the typing input ready when a new line loads, unless the user is
+  // currently interacting with one of the page controls.
+  useEffect(() => {
+    if (!currentText || messageVisible) return;
+    const active = document.activeElement as HTMLElement | null;
+    const isInteractive =
+      active !== null &&
+      active !== inputRef.current &&
+      (active.tagName === "INPUT" ||
+        active.tagName === "TEXTAREA" ||
+        active.tagName === "SELECT" ||
+        active.tagName === "BUTTON" ||
+        active.tagName === "A" ||
+        active.isContentEditable);
+    if (!isInteractive) focusInput();
+  }, [currentText, messageVisible, focusInput]);
+
+  // Sync the visual caret with the real focus state, including the initial
+  // autoFocus before React's synthetic focus event is wired up.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    const sync = () => setTypingFocused(document.activeElement === input);
+    sync();
+    input.addEventListener("focus", sync);
+    input.addEventListener("blur", sync);
+    return () => {
+      input.removeEventListener("focus", sync);
+      input.removeEventListener("blur", sync);
+    };
+  }, []);
+
   // init
   useEffect(() => {
     if (mode === "extra") {
@@ -508,57 +605,13 @@ export default function TypingPlayground({ mode }: Props) {
       if (mmChar === null) return; // unmapped key
 
       e.preventDefault();
-
-      const curText = currentTextRef.current;
-      const curTyped = typedRef.current;
-      if (!curText) return;
-
-      const pos = curTyped.length;
-      if (pos >= curText.length) return;
-
-      const expected = curText[pos];
-      const isCorrect = mmChar === expected;
-
-      setLastPressedCode(e.code);
-      setLastPressedCorrect(isCorrect);
-
-      if (isCorrect) {
-        correctCountRef.current += 1;
-        setCorrectCount(correctCountRef.current);
-        recordTime();
-      } else {
-        wrongCountRef.current += 1;
-        setWrongCount(wrongCountRef.current);
-        recordTime();
-        // if prevent typing pass error, don't advance
-        if (settings.preventTypingPassError) {
-          setStatus("error");
-          return;
-        }
-      }
-
-      const nextTyped = curTyped + mmChar;
-      typedRef.current = nextTyped;
-      setTyped(nextTyped);
-
-      if (curText.startsWith(nextTyped)) {
-        setStatus("ok");
-      } else {
-        setStatus("error");
-      }
-
-      // completed line?
-      if (nextTyped === curText) {
-        // small delay so user sees the completed state
-        setTimeout(() => {
-          finishCurrentLine();
-        }, 150);
-      }
+      lastHandledKeyAtRef.current = performance.now();
+      typeCharacter(mmChar, e.code);
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [messageVisible, closeMessage, finishCurrentLine, recordTime, settings.preventTypingPassError]);
+  }, [messageVisible, closeMessage, typeCharacter]);
 
   const handleSkip = () => {
     // skip to next exercise line
@@ -838,25 +891,41 @@ export default function TypingPlayground({ mode }: Props) {
           </button>
         </div>
         <div
-          className="technical min-h-[44px] rounded-[4px] px-4 py-2.5 text-lg md:text-xl"
-          style={{ background: "var(--card)", color: "var(--ink)", border: "1px solid var(--rule)" }}
+          className="relative technical min-h-[44px] rounded-[4px] px-4 py-2.5 text-lg md:text-xl"
+          onClick={focusInput}
+          style={{
+            background: "var(--card)",
+            color: "var(--ink)",
+            border: `1px solid ${typingFocused ? "var(--accent)" : "var(--rule)"}`,
+            cursor: "text",
+            transition: "border-color 120ms ease",
+          }}
         >
           <span style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{typed}</span>
-          <span className="animate-pulse" style={{ color: "var(--accent)" }}>|</span>
+          <span
+            className={`typing-caret${typingFocused ? " is-active" : ""}`}
+            aria-hidden="true"
+          />
+          {/* Invisible input filling the box: tap/click here to focus and type. */}
+          <input
+            ref={inputRef}
+            className="absolute inset-0 h-full w-full cursor-text border-0 bg-transparent p-0 text-transparent caret-transparent outline-none"
+            autoFocus
+            tabIndex={-1}
+            aria-label="Typing input"
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            onChange={(e) => {
+              const raw = e.target.value;
+              e.target.value = "";
+              // Some soft keyboards fire both keydown and input for one key.
+              if (performance.now() - lastHandledKeyAtRef.current < 150) return;
+              if (raw) typeRawText(raw);
+            }}
+          />
         </div>
-        {/* Hidden input keeps the page ready for typing and lets clicks refocus. */}
-        <input
-          ref={inputRef}
-          className="absolute -left-[9999px] h-px w-px opacity-0"
-          autoFocus
-          tabIndex={-1}
-          aria-label="Typing input"
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          readOnly
-        />
       </div>
 
       <Keyboard

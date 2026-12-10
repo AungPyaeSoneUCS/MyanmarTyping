@@ -206,8 +206,28 @@ input {
   }
 }
 
+/* Cursor inside the "Your typing" box. Dim when idle, blinking when focused. */
+.typing-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  background: var(--accent);
+  opacity: 0.35;
+}
+
+.typing-caret.is-active {
+  opacity: 1;
+  animation: caret-blink 1s step-end infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .current-char {
+    animation: none;
+  }
+
+  .typing-caret.is-active {
     animation: none;
   }
 
