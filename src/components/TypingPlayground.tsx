@@ -98,7 +98,7 @@ export default function TypingPlayground({ mode }: Props) {
   }, [accuracy]);
 
   const focusInput = useCallback(() => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   const recordTime = useCallback(() => {
@@ -461,9 +461,22 @@ export default function TypingPlayground({ mode }: Props) {
         return;
       }
       if (finishedAllRef.current) return;
-      const target = e.target as HTMLElement;
-      // allow typing even if our hidden input isn't focused; but ignore when a real input/button is used elsewhere
-      if (target && (target.tagName === "BUTTON" || target.tagName === "A" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.tagName === "INPUT" || target.tagName === "OPTION")) {
+      const target = e.target as HTMLElement | null;
+      // The hidden input is focused so the page stays ready for typing, so its
+      // keydown events must still be handled here. Real form fields elsewhere
+      // on the page are ignored.
+      const isTypingInput = target !== null && target === inputRef.current;
+      if (
+        !isTypingInput &&
+        target &&
+        (target.tagName === "BUTTON" ||
+          target.tagName === "A" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.tagName === "INPUT" ||
+          target.tagName === "OPTION" ||
+          target.isContentEditable)
+      ) {
         return;
       }
       if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -605,6 +618,7 @@ export default function TypingPlayground({ mode }: Props) {
                     const next = e.target.value as Exclude<Difficulty, "extra">;
                     setPracticeCategory(next);
                     setLessonNumber(1);
+                    focusInput();
                   }}
                   className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
                   style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
@@ -631,6 +645,7 @@ export default function TypingPlayground({ mode }: Props) {
                       lessonPosRef.current += 1;
                       loadLessonByNumber(target, practiceCategory);
                     }
+                    focusInput();
                   }}
                   className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
                   style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
@@ -651,6 +666,7 @@ export default function TypingPlayground({ mode }: Props) {
                   onChange={(e) => {
                     setPractice3Group(e.target.value);
                     setLessonNumber(1);
+                    focusInput();
                   }}
                   className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
                   style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
@@ -675,6 +691,7 @@ export default function TypingPlayground({ mode }: Props) {
                       lessonPosRef.current += 1;
                       loadLessonByNumber(target, "extra", files);
                     }
+                    focusInput();
                   }}
                   className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
                   style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
@@ -696,6 +713,7 @@ export default function TypingPlayground({ mode }: Props) {
                     const next = e.target.value as WordCategory;
                     setWordCategory(next);
                     setLessonNumber(1);
+                    focusInput();
                   }}
                   className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
                   style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
@@ -722,6 +740,7 @@ export default function TypingPlayground({ mode }: Props) {
                       lessonPosRef.current += 1;
                       loadLessonByNumber(target, "extra", files);
                     }
+                    focusInput();
                   }}
                   className="ml-2 rounded-[4px] border px-2 py-1 text-[12px]"
                   style={{ background: "var(--paper)", borderColor: "var(--rule)", color: "var(--ink)" }}
@@ -825,12 +844,17 @@ export default function TypingPlayground({ mode }: Props) {
           <span style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>{typed}</span>
           <span className="animate-pulse" style={{ color: "var(--accent)" }}>|</span>
         </div>
-        {/* Hidden input to help mobile / focus */}
+        {/* Hidden input keeps the page ready for typing and lets clicks refocus. */}
         <input
           ref={inputRef}
-          className="absolute -left-[9999px] opacity-0"
+          className="absolute -left-[9999px] h-px w-px opacity-0"
           autoFocus
+          tabIndex={-1}
           aria-label="Typing input"
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="none"
+          spellCheck={false}
           readOnly
         />
       </div>

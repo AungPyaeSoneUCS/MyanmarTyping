@@ -108,6 +108,10 @@ export default function FollowUpText({
   const showCursorHighlight =
     (isPopup || !disableHighlightCurrent) && !(isWrongAtCursor && preventTypingPassError);
 
+  // Always render a caret at the exact insertion point so the typist can see
+  // where the next character will land, even when the highlight is disabled.
+  chars.push(<span key={`caret-${i}`} className="type-caret" aria-hidden="true" />);
+
   if (showCursorHighlight && i < rawText.length) {
     const ch = rawText[i];
     chars.push(
