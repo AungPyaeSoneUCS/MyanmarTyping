@@ -38,38 +38,40 @@ Built with **Next.js + TypeScript + Tailwind CSS**.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) **18+** (LTS recommended)
+- [Node.js](https://nodejs.org/) **20.9+** (22 LTS recommended) — the version in `.nvmrc`
 - npm
 
 ### Setup
 
-``bash
+```bash
 # clone the repo
 git clone https://github.com/AungPyaeSoneUCS/MyanmarTyping.git
 cd MyanmarTyping
 
 # install dependencies
 npm install
-``
+```
 
 ## ▶️ Run
 
 ### Development
 
-``bash
+```bash
 npm run dev
-``
+```
 
 Open **http://localhost:3000**.
+
+> If you use `nvm`, run `nvm use` first: `.nvmrc` pins Node 22.
 
 > The service worker is automatically disabled/unregistered in development so a cached old HTML document cannot cause React hydration errors. Hot reload will show code changes immediately.
 
 ### Production
 
-``bash
+```bash
 npm run build
 npm start
-``
+```
 
 Open **http://localhost:3000**.
 
@@ -112,7 +114,7 @@ The UI uses the editorial **Diagram Design** system: paper/ink surfaces, hairlin
 
 ## 📁 Project Structure
 
-``text
+```text
 .
 ├── public/                 # fonts, icons, service worker, static assets
 ├── scripts/                # word-data generator for the Myanmar word modes
@@ -125,7 +127,7 @@ The UI uses the editorial **Diagram Design** system: paper/ink surfaces, hairlin
 ├── godot-original/         # original Godot project (reference)
 ├── package.json
 └── README.md
-``
+```
 
 ## 📝 Notes
 
